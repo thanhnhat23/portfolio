@@ -1,0 +1,1051 @@
+{
+  "personal": {
+    "name": "Thanh Nhat",
+    "alias": "NekoNora",
+    "handle": "thanhnhat23",
+    "title": "Full-Stack Developer",
+    "roles": [
+      "Full Stack Developer",
+      "Software Engineer"
+    ],
+    "currentFocus": [
+      "System Design",
+      "Reliability",
+      "Performance"
+    ],
+    "specialty": "Specialized in TypeScript, React, Node.js, Rust & .NET",
+    "location": "Da Nang, Vietnam",
+    "status": "Available for Full-time Roles & Contracts",
+    "tagline": "Build products that are beautiful, fast, and human-centered.",
+    "quote": "Ordinary soul, extraordinary goals. Only those who dare to fail greatly can ever achieve greatly.",
+    "goal": "Build products that are beautiful, fast, and human-centered.",
+    "openTo": [
+      "Collaboration",
+      "Open Source"
+    ],
+    "stack": {
+      "frontend": [
+        "React",
+        "TypeScript",
+        "Tailwind CSS"
+      ],
+      "backend": [
+        "Nodejs",
+        "Rust",
+        ".NET"
+      ],
+      "toolchain": [
+        "Git",
+        "GitHub",
+        "VS Code",
+        "Postman",
+        "Docker"
+      ]
+    },
+    "shortBio": "Thanh Nhat’s portfolio showcases full-stack development, multiplayer games, and connected devices, with a focus on reliability and performance.",
+    "about": "Hi, I'm Thanh Nhat (青日). Full Stack Developer & Software Engineer based in Da Nang, Viet Nam. Focused on Software Architecture, System Design, and scalable Full-Stack Engineering. My stack spans React, TypeScript, Tailwind CSS on the frontend; Node.js, Rust, and .NET on the backend; powered by Docker, Git, and modern CI/CD. 'Ordinary soul, extraordinary goals. Only those who dare to fail greatly can ever achieve greatly.'",
+    "avatars": {
+      "primary": "/ThanhNhat.jpg",
+      "hover": "/DSC.jpg"
+    },
+    "socials": {
+      "github": "https://github.com/thanhnhat23",
+      "linkedin": "https://linkedin.com/in/thanhnhat2326",
+      "facebook": "https://facebook.com/nekonora.23",
+      "email": "mailto:luongthanhnhat567@gmail.com"
+    },
+    "resume": {
+      "url": "/cv.pdf",
+      "lastUpdated": "September 2026"
+    }
+  },
+  "music": [
+    {
+      "title": "Japanese R&B",
+      "artist": "Multiple authors",
+      "vibe": "J-POP",
+      "url": "https://www.youtube.com/watch?v=4EVxlXjUZ_o"
+    },
+    {
+      "title": "Haru",
+      "artist": "Yorushika",
+      "vibe": "Sousou no Frieren",
+      "url": "https://youtu.be/uF7eT3nhyZ0?si=-Bc_sHHTeKPWzYCp"
+    },
+    {
+      "title": "Yuusha",
+      "artist": "YOASOBI",
+      "vibe": "Sousou no Frieren",
+      "url": "https://www.youtube.com/watch?v=1xeRi8syoy4"
+    }
+  ],
+  "experiences": [
+    {
+      "id": "architecture",
+      "area": "Software architecture",
+      "title": "Which tasks can run at the same time?",
+      "summary": "Before speeding up a workflow, I check which steps depend on earlier results. That decision affects both how long users wait and whether the system can act on the wrong information.",
+      "examples": [
+        {
+          "project": "Lokap",
+          "context": "Android photo sharing and messaging",
+          "problem": "When someone deletes their account, Lokap has to remove their messages and clear the quotes that other people included in replies. A user might have hundreds of conversations. Processing every chat in sequence makes them wait, but deleting messages and editing replies at the same time can cause a conflict if they replied to their own message.",
+          "decision": "I let the server clean up to eight conversations at once to limit database load. Within each chat, it first deletes the user’s messages, then clears quotes from the replies that remain. Both account deletion test suites passed, covering 32 cases."
+        },
+        {
+          "project": "TrashNet",
+          "context": "A camera and motorized tray that sort waste into four bins",
+          "problem": "The camera identifies an item before the tray moves it. One bin also has a scale. If the server simply reads the latest weight, it can attach the previous item’s weight to the new item and calculate the wrong price.",
+          "decision": "I gave each sorting operation a tracking ID. The server waits for the tray to finish and only records a weight when the scale reports the same ID. If the readings don’t match, it leaves the weight and price blank."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Lokap cleanup",
+          "url": "https://github.com/Wagwanwam/Lokap/commit/9f04d9ecbd746759514c8029aedf6ab4423b210a"
+        },
+        {
+          "label": "TrashNet weighing logic",
+          "url": "https://github.com/thanhnhat23/trashnet/commit/f9196171248a3a38c33f68eec7399be420ca6cf1"
+        }
+      ]
+    },
+    {
+      "id": "reliability",
+      "area": "Transaction safety",
+      "title": "When is it safe to reverse a payment?",
+      "summary": "On a ticketing site, a missing response can put a customer’s seat at risk. In a payout system, it can cause a second payment. I learned to check how far a transaction got before deciding whether to undo it.",
+      "examples": [
+        {
+          "project": "Cinema Management",
+          "context": "Online movie tickets and seat reservations",
+          "problem": "Customers choose a seat, then leave the cinema website to pay through MoMo or VNPay. The booking page can close during that handoff. Releasing the seat at that moment would let another customer reserve it while the first person was still paying.",
+          "decision": "I kept the reservation on the server for up to five minutes, even if the customer left the page. A confirmed payment failure releases the seat immediately, so the next customer can book it without waiting for the timer."
+        },
+        {
+          "project": "Bandit Beasts",
+          "context": "A multiplayer game where creators can withdraw earnings",
+          "problem": "A creator might press Withdraw twice while waiting for confirmation. If both requests see the same balance, the game could send more than the creator earned. Even a single request can be risky if the transfer goes through but confirmation never arrives.",
+          "decision": "I tested two simultaneous requests for 0.01 SOL each against a balance of 0.015 SOL, enough for just one withdrawal. Only one transfer was submitted. I also tested when to restore the balance. A failure before sending returned the funds immediately. A timeout after sending left the transfer pending to prevent a second payout."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Cinema seat holds",
+          "url": "https://github.com/thanhnhat23/PBL3_Cinema-Management/commit/5918e47ef0a040bb13b55c3406deb943b7295b13"
+        },
+        {
+          "label": "Bandit Beasts payout test",
+          "url": "https://github.com/duin333/bandit-beasts/commit/a7c4646bc2f55c1db10ce9fa3cba9b067336e439"
+        }
+      ]
+    },
+    {
+      "id": "performance",
+      "area": "Performance engineering",
+      "title": "What should users have to wait for?",
+      "summary": "I separate the work needed for the user’s next action from work that can happen in the background. Then I check the individual screens, because an overall improvement can hide a slower page.",
+      "examples": [
+        {
+          "project": "VORA",
+          "context": "A desktop assistant controlled by voice",
+          "problem": "After a user spoke a command, the app could freeze while it waited for the voice engine to finish. From the user’s perspective, a command being processed looked like an app that had stopped working.",
+          "decision": "I moved the waiting and output handling to background threads. The interface could then keep responding and show whether VORA was listening, transcribing speech, or carrying out the request."
+        },
+        {
+          "project": "DSUC",
+          "context": "A student club website with public pages and a members’ learning portal",
+          "problem": "A visitor reading about the club doesn’t need to sign in. Loading the sign-in tools immediately gave the browser extra work before the visitor could interact with the page.",
+          "decision": "I deferred that work for guests. In a Lighthouse comparison of 49 mobile pages, median total blocking time fell from 551 to 424 milliseconds. The public homepage still got worse, from 3.06 to 3.17 seconds. I kept that regression visible because it affects first-time visitors."
+        }
+      ],
+      "sources": [
+        {
+          "label": "VORA voice handling",
+          "url": "https://github.com/doandanh-zah/vora-ai/commit/011cb0e3c8f7cc60306d4f7617e0a9bde60914dd"
+        }
+      ]
+    },
+    {
+      "id": "measurement",
+      "area": "Testing and evaluation",
+      "title": "How do I know whether the system is working?",
+      "summary": "My first monitoring tools helped me diagnose problems after they happened. When I started working with physical hardware, I also needed a way to decide when the software should hold back.",
+      "examples": [
+        {
+          "project": "Minecraft Dashboard",
+          "context": "A control panel for people running game servers",
+          "problem": "When players report lag, an administrator needs to know whether the server is struggling to run the game or the network is slow. A single CPU reading can’t answer that question.",
+          "decision": "I put the game’s update rate alongside CPU and memory charts that refresh every second, plus a network delay check. An administrator can compare the signals at the time players notice a slowdown."
+        },
+        {
+          "project": "TrashNet",
+          "context": "A waste sorter that uses a camera to choose a bin",
+          "problem": "The machine has to move real objects. A confident but wrong prediction can put a battery in the wrong bin. I wanted to know how many items the machine could sort while meeting a target of 95% correct bin choices.",
+          "decision": "I evaluated 77 camera images. The detector located 75 of the 77 labeled items. At the chosen confidence threshold, the model was confident enough to choose a bin for 50 of those 75 items. It chose correctly for 48. That’s 96% accuracy for the accepted items, with 25 lower-confidence detections assigned to the general waste bin."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Minecraft dashboard",
+          "url": "https://github.com/thanhnhat23/DashboardServer_Minecraft"
+        },
+        {
+          "label": "TrashNet detector",
+          "url": "https://github.com/thanhnhat23/trashnet/commit/0fd5ce56b657837691ef0ba5ac55bed4c517f4b0"
+        }
+      ]
+    }
+  ],
+  "projects": [
+    {
+      "id": "pbl3-cinema",
+      "title": "Cinema Management System",
+      "subtitle": "Real-time seat reservations and payments",
+      "description": "A cinema booking platform that holds seats during checkout and tracks ticket sales across screenings.",
+      "featured": true,
+      "stars": 51,
+      "tags": [
+        "TypeScript",
+        "Next.js",
+        "ASP.NET Core",
+        "Redis",
+        "SignalR",
+        "MySQL",
+        "MongoDB",
+        "Docker"
+      ],
+      "githubUrl": "https://github.com/thanhnhat23/PBL3_Cinema-Management",
+      "liveUrl": "https://cinema-management-demo.vercel.app",
+      "image": "/pbl3.png",
+      "highlights": [
+        "Implemented five-minute seat holds with Redis and SignalR so customers see seat availability change in real time.",
+        "Kept reservations active during MoMo and VNPay redirects and released seats immediately when a payment failed.",
+        "Built a multilingual revenue dashboard with paginated data and a live console for monitoring backend synchronization."
+      ]
+    },
+    {
+      "id": "dsuc",
+      "image": "/dsuc.png",
+      "title": "DSUC",
+      "subtitle": "DUT Superteam University Club",
+      "description": "A community website and learning portal for students in Da Nang who build projects on Solana.",
+      "featured": true,
+      "tags": [
+        "Next.js",
+        "TypeScript",
+        "Tailwind CSS",
+        "Ajv",
+        "Solana"
+      ],
+      "liveUrl": "https://dsuc.website/",
+      "highlights": [
+        "Deferred wallet sign-in code for visitors browsing the landing page and optimized featured images for AVIF and WebP delivery.",
+        "Improved keyboard navigation with a skip link, clearer focus indicators, and stronger contrast in lesson content.",
+        "Built weekly scheduling controls with room filters and sticky time labels, and added API contract tests for meeting rooms."
+      ]
+    },
+    {
+      "id": "duin333/bandit-beasts",
+      "image": "/bandit-beasts-cover.webp",
+      "widescreen": true,
+      "title": "Bandit Beasts",
+      "subtitle": "Contributor · duin333",
+      "description": "A 3D browser game where teams compete to bring treasure back to their vault in 4v4 matches or four teams of two.",
+      "featured": true,
+      "stars": 1,
+      "tags": [
+        "TypeScript",
+        "Three.js",
+        "GLSL",
+        "Blender",
+        "Rapier",
+        "WebSocket"
+      ],
+      "githubUrl": "https://github.com/duin333/bandit-beasts",
+      "commits": 29,
+      "liveUrl": "https://bandit-beasts.vercel.app/",
+      "highlights": [
+        "Refined touch controls and aligned dives and directional abilities with the direction each character faces.",
+        "Built Vietnam-inspired arenas with Blender landmarks, animated pedestrians, and moving traffic.",
+        "Wrote GLSL shaders for ocean waves, rain ripples, and clouds, and adjusted how exploding chests and enemy mimics behave."
+      ]
+    },
+    {
+      "id": "trashnet-ai",
+      "title": "TrashNet Smart Waste Sorter",
+      "subtitle": "Computer vision and embedded automation",
+      "description": "A camera-guided waste sorter that identifies objects and directs a motorized tray to the appropriate bin.",
+      "featured": true,
+      "stars": 19,
+      "tags": [
+        "Python",
+        "YOLO",
+        "ESP32-CAM",
+        "FastAPI",
+        "PyTorch",
+        "C++"
+      ],
+      "githubUrl": "https://github.com/thanhnhat23/trashnet",
+      "liveUrl": "#",
+      "image": "/trashnet-studio.png",
+      "fork": true,
+      "highlights": [
+        "Fine-tuned a YOLO detector in two stages for ESP32-CAM images. The seven-class model achieved 95.2% mAP@50 on 1,204 mixed validation images.",
+        "Connected the camera and actuator through a FastAPI service that sends sorting instructions and streams device updates to the dashboard.",
+        "Integrated a load cell, ultrasonic sensors, and an LCD to display weight and monitor the sorting cycle."
+      ]
+    },
+    {
+      "id": "Wagwanwam/Lokap",
+      "image": "/lokap.png",
+      "title": "Lokap",
+      "subtitle": "Contributor · Wagwanwam",
+      "description": "An Android photo-sharing app where friends exchange snapshots and explore public photos on a map of Vietnam.",
+      "featured": true,
+      "stars": 0,
+      "tags": [
+        "Kotlin",
+        "Jetpack Compose",
+        "Firebase",
+        "Firestore",
+        "Android",
+        "GitHub Actions"
+      ],
+      "githubUrl": "https://github.com/Wagwanwam/Lokap",
+      "commits": 9,
+      "highlights": [
+        "Built 24-hour profile notes with music playback from the inbox and added profile cover and avatar editing.",
+        "Redesigned authentication, settings, and chat themes with higher contrast and 48 dp touch targets.",
+        "Automated APK builds and releases with GitHub Actions and added an in-app update flow."
+      ]
+    },
+    {
+      "id": "vora-ai",
+      "title": "VORA AI Voice Assistant",
+      "subtitle": "Voice-controlled desktop assistant",
+      "description": "A desktop assistant that turns spoken requests into actions such as opening apps, navigating the web, and summarizing selected text.",
+      "featured": true,
+      "stars": 1,
+      "tags": [
+        "TypeScript",
+        "Tauri",
+        "Rust",
+        "shadcn/ui"
+      ],
+      "githubUrl": "https://github.com/thanhnhat23/vora-ai",
+      "liveUrl": "https://heyvora.fun",
+      "image": "/vora.png",
+      "fork": true,
+      "highlights": [
+        "Built onboarding screens and a voice interface that shows each stage of a request, from listening to execution.",
+        "Added automatic gateway connection and updated chat sessions to keep voice interactions connected to the conversation.",
+        "Moved blocking work out of the voice interaction flow and revised how the desktop bridge starts and manages processes."
+      ]
+    },
+    {
+      "id": "thanhnhat23/SponsorMe",
+      "image": "/sponsorme.png",
+      "title": "SponsorMe",
+      "subtitle": "Owner · Solana sponsorship marketplace",
+      "description": "A marketplace prototype where creators sell ad space on everyday items and brands bid for specific placements.",
+      "featured": false,
+      "stars": 0,
+      "tags": [
+        "TypeScript",
+        "Next.js",
+        "Solana",
+        "Supabase",
+        "PostgreSQL",
+        "Tailwind CSS",
+        "shadcn/ui"
+      ],
+      "githubUrl": "https://github.com/thanhnhat23/SponsorMe",
+      "highlights": [
+        "Built the Next.js frontend for listing ad placements, including a tool for marking available space directly on a photo.",
+        "Built interfaces for browsing listings, bidding in auctions, and managing sponsorship campaigns.",
+        "Integrated Solana wallet connectivity for Devnet testing and used Supabase to manage marketplace data."
+      ]
+    },
+    {
+      "id": "ligh-novel-ver-1",
+      "title": "Neko Nora Light Novel",
+      "subtitle": "Publishing tools for novel translators",
+      "description": "A publishing platform where translators import Word manuscripts, publish chapters, and chat with readers.",
+      "featured": false,
+      "stars": 0,
+      "tags": [
+        "JavaScript",
+        "React",
+        "Node.js",
+        "Express",
+        "MongoDB",
+        "Socket.IO",
+        "Zustand",
+        "Cloudinary",
+        "Mammoth"
+      ],
+      "githubUrl": "https://github.com/thanhnhat23/LightNovelTrans",
+      "liveUrl": "https://nekonora.onrender.com/",
+      "image": "/ln-v1.png",
+      "highlights": [
+        "Integrated Mammoth to convert DOCX manuscripts into HTML, allowing translators to publish chapters without manually recreating the formatting.",
+        "Built real-time messaging and online presence with Socket.IO and managed client state with Zustand.",
+        "Implemented JWT authentication, stored application data in MongoDB, and connected Cloudinary for image uploads."
+      ]
+    },
+    {
+      "id": "dashboard-mcp",
+      "title": "Dashboard For Minecraft",
+      "subtitle": "Minecraft server monitoring and administration",
+      "description": "A browser dashboard for monitoring a Minecraft server, investigating lag, and running commands without switching to a terminal.",
+      "featured": false,
+      "stars": 0,
+      "tags": [
+        "Python",
+        "Flask",
+        "Socket.IO",
+        "Chart.js",
+        "Spark",
+        "Minecraft"
+      ],
+      "githubUrl": "https://github.com/thanhnhat23/DashboardServer_Minecraft",
+      "liveUrl": "#",
+      "image": "/dashboard-mc.png",
+      "highlights": [
+        "Collected tick rate, CPU load, and memory usage from Spark and plotted CPU and memory history at one-second intervals with Chart.js.",
+        "Streamed server output and errors through Flask-SocketIO and added a browser console for sending commands.",
+        "Added TCP latency checks, uptime and disk usage indicators, and player administration controls."
+      ]
+    },
+    {
+      "id": "chaos-dotfun",
+      "title": "Chaos Dotfun",
+      "subtitle": "Multiplayer browser RPG for livestreams",
+      "description": "A multiplayer RPG where viewers can trigger events during a livestream, from spawning enemies to dropping rare loot.",
+      "featured": false,
+      "stars": 0,
+      "tags": [
+        "JavaScript",
+        "React",
+        "Phaser",
+        "Node.js",
+        "Colyseus",
+        "Reldens",
+        "MySQL",
+        "Solana"
+      ],
+      "githubUrl": "https://github.com/thanhnhat23/chaos-dotfun",
+      "liveUrl": "#",
+      "image": "/chaos-dotfun-ui.png",
+      "fork": true,
+      "highlights": [
+        "Updated the React interface and fixed player controls in the Phaser game client.",
+        "Worked on player behavior and backend fixes in a multiplayer stack built with Node.js, Reldens, and Colyseus.",
+        "Documented how wallet donations from viewers translate into events inside a live game session."
+      ]
+    }
+  ],
+  "unpublishedProjects": [
+    {
+      "id": "thanhnhat23/VietTravel-Share",
+      "title": "VietTravel Share",
+      "subtitle": "Owner · thanhnhat23",
+      "description": "A Java web project for sharing travel experiences in Vietnam.",
+      "featured": false,
+      "stars": 0,
+      "tags": [
+        "Java",
+        "SQL"
+      ],
+      "githubUrl": "https://github.com/thanhnhat23/VietTravel-Share"
+    },
+    {
+      "id": "thanhnhat23/Haruko-LN",
+      "title": "Haruko LN",
+      "subtitle": "Owner · thanhnhat23",
+      "description": "A platform for discovering, reading, and managing light novels.",
+      "featured": false,
+      "stars": 0,
+      "tags": [
+        "Go"
+      ],
+      "githubUrl": "https://github.com/thanhnhat23/Haruko-LN"
+    },
+    {
+      "id": "thanhnhat23/portfolio",
+      "title": "Portfolio",
+      "subtitle": "Owner · thanhnhat23",
+      "description": "Source repository for my personal portfolio.",
+      "featured": false,
+      "stars": 0,
+      "tags": [
+        "Next.js",
+        "TypeScript"
+      ],
+      "githubUrl": "https://github.com/thanhnhat23/portfolio"
+    },
+    {
+      "id": "thanhnhat23/PBL2_Garage-Management",
+      "title": "Garage Management",
+      "subtitle": "Owner · thanhnhat23",
+      "description": "A C++ application for managing a bus fleet.",
+      "featured": false,
+      "stars": 1,
+      "tags": [
+        "C++"
+      ],
+      "githubUrl": "https://github.com/thanhnhat23/PBL2_Garage-Management"
+    },
+    {
+      "id": "thanhnhat23/Solana_TimeLocked_Wallet",
+      "title": "Solana Time-Locked Wallet",
+      "subtitle": "Owner · thanhnhat23",
+      "description": "Lock SOL or USDC until a chosen date and manage active deposits.",
+      "featured": false,
+      "stars": 0,
+      "tags": [
+        "TypeScript",
+        "Solana"
+      ],
+      "githubUrl": "https://github.com/thanhnhat23/Solana_TimeLocked_Wallet",
+      "liveUrl": "https://solana-time-locked-wallet.vercel.app"
+    },
+    {
+      "id": "thanhnhat23/Support_vector_machine",
+      "title": "Support Vector Machine",
+      "subtitle": "Owner · thanhnhat23",
+      "description": "A C++ implementation of a support vector machine for my first project-based learning course.",
+      "featured": false,
+      "stars": 0,
+      "tags": [
+        "C++"
+      ],
+      "githubUrl": "https://github.com/thanhnhat23/Support_vector_machine"
+    },
+    {
+      "id": "thanhnhat23/libraryGames",
+      "title": "Game Library",
+      "subtitle": "Owner · thanhnhat23",
+      "description": "A personal collection of games I have played and shared.",
+      "featured": false,
+      "stars": 0,
+      "tags": [
+        "HTML"
+      ],
+      "githubUrl": "https://github.com/thanhnhat23/libraryGames",
+      "liveUrl": "https://nekonora.vercel.app/"
+    },
+    {
+      "id": "thanhnhat23/sortFolder",
+      "title": "Sort Folder",
+      "subtitle": "Owner · thanhnhat23",
+      "description": "A Windows utility for organizing files into folders.",
+      "featured": false,
+      "stars": 0,
+      "tags": [
+        "Windows"
+      ],
+      "githubUrl": "https://github.com/thanhnhat23/sortFolder"
+    },
+    {
+      "id": "thanhnhat23/createQRcode",
+      "title": "QR Code Generator",
+      "subtitle": "Owner · thanhnhat23",
+      "description": "Turn a link into a QR code.",
+      "featured": false,
+      "stars": 0,
+      "tags": [
+        "HTML"
+      ],
+      "githubUrl": "https://github.com/thanhnhat23/createQRcode"
+    },
+    {
+      "id": "thanhnhat23/convertPDFtoDocx",
+      "title": "PDF to DOCX",
+      "subtitle": "Owner · thanhnhat23",
+      "description": "Convert PDF documents into editable Word files.",
+      "featured": false,
+      "stars": 0,
+      "tags": [
+        "HTML"
+      ],
+      "githubUrl": "https://github.com/thanhnhat23/convertPDFtoDocx"
+    },
+    {
+      "id": "thanhnhat23/resizeImage",
+      "title": "Resize Image",
+      "subtitle": "Owner · thanhnhat23",
+      "description": "A Windows utility for resizing photos for Instagram.",
+      "featured": false,
+      "stars": 0,
+      "tags": [
+        "Windows"
+      ],
+      "githubUrl": "https://github.com/thanhnhat23/resizeImage"
+    }
+  ],
+  "technologies": {
+    "row1": [
+      {
+        "name": "TypeScript",
+        "icon": "typescript"
+      },
+      {
+        "name": "JavaScript",
+        "icon": "javascript"
+      },
+      {
+        "name": "C#",
+        "icon": "csharp"
+      },
+      {
+        "name": "C++",
+        "icon": "cpp"
+      },
+      {
+        "name": "C",
+        "icon": "c"
+      },
+      {
+        "name": "React",
+        "icon": "react"
+      },
+      {
+        "name": "Next.js",
+        "icon": "nextjs"
+      },
+      {
+        "name": "Tailwind CSS",
+        "icon": "tailwind"
+      },
+      {
+        "name": "HTML5",
+        "icon": "html5"
+      },
+      {
+        "name": "Vanilla CSS",
+        "icon": "css"
+      },
+      {
+        "name": "Sass",
+        "icon": "sass"
+      },
+      {
+        "name": "Socket.io",
+        "icon": "socketio"
+      }
+    ],
+    "row2": [
+      {
+        "name": "Node.js",
+        "icon": "nodejs"
+      },
+      {
+        "name": "NestJS",
+        "icon": "nestjs"
+      },
+      {
+        "name": "Go",
+        "icon": "go"
+      },
+      {
+        "name": ".NET",
+        "icon": "dotnet"
+      },
+      {
+        "name": "PostgreSQL",
+        "icon": "postgresql"
+      },
+      {
+        "name": "MongoDB",
+        "icon": "mongodb"
+      },
+      {
+        "name": "MySQL",
+        "icon": "mysql"
+      },
+      {
+        "name": "Redis",
+        "icon": "redis"
+      },
+      {
+        "name": "Rust",
+        "icon": "rust"
+      },
+      {
+        "name": "Python",
+        "icon": "python"
+      },
+      {
+        "name": "Java",
+        "icon": "java"
+      },
+      {
+        "name": "Express",
+        "icon": "express"
+      }
+    ],
+    "row3": [
+      {
+        "name": "Docker",
+        "icon": "docker"
+      },
+      {
+        "name": "Git",
+        "icon": "git"
+      },
+      {
+        "name": "GitHub",
+        "icon": "github"
+      },
+      {
+        "name": "VS Code",
+        "icon": "vscode"
+      },
+      {
+        "name": "Postman",
+        "icon": "postman"
+      },
+      {
+        "name": "Arch Linux",
+        "icon": "archlinux"
+      },
+      {
+        "name": "Cloudflare",
+        "icon": "cloudflare"
+      },
+      {
+        "name": "Vite",
+        "icon": "vite"
+      },
+      {
+        "name": "Unity",
+        "icon": "unity"
+      },
+      {
+        "name": "Vercel",
+        "icon": "vercel"
+      },
+      {
+        "name": "Solana",
+        "icon": "solana"
+      }
+    ]
+  },
+  "certifications": [
+    {
+      "id": "award-dut-excellent-student-2026",
+      "period": "Dec 2026",
+      "title": "Excellent Student Award – Academic Year 2025–2026",
+      "issuer": "President of University of Science and Technology - The University of Danang (DUT)",
+      "location": "Decision No. 7128/QD-DHBK | Dec 15, 2026 | Class: 24T_NHAT2",
+      "image": "/dut-excellent-student-2026.jpg",
+      "bullets": [
+        "Officially recognized with the Excellent Student distinction for the 2025–2026 academic year in the Faculty of Information Technology under Decision No. 7128/QD-DHBK.",
+        "Awarded by the University President for maintaining strong academic performance and conduct standing throughout the academic year."
+      ]
+    },
+    {
+      "id": "award-dut-scholarship-2026",
+      "period": "2025 - 2026 (Batch 2)",
+      "title": "Academic Merit Scholarship – Grade B",
+      "issuer": "Faculty of Information Technology, University of Science and Technology - The University of Danang (DUT)",
+      "location": "GPA: 8.85/10 | Conduct Score: 85 | Class: 24T_NHAT2",
+      "image": "/hbkkht.png",
+      "bullets": [
+        "Awarded the University Academic Encouragement Scholarship (Grade B) for outstanding academic achievement in the Faculty of Information Technology during the 2025–2026 academic year.",
+        "Achieved an 8.85/10 scholarship GPA and 85 conduct score in class 24T_NHAT2, earning Grade B academic merit recognition."
+      ]
+    },
+    {
+      "id": "cert-4",
+      "period": "July 2026",
+      "title": "Japanese-Language Proficiency Test (JLPT) – N3",
+      "issuer": "The Japan Foundation & JEES",
+      "location": "Reg. No: 26A2080301-30500 | Score: 97/180 (Passed)",
+      "image": "/jlpt.png",
+      "bullets": [
+        "Passed the JLPT N3 examination with a total score of 97/180 (Language Knowledge: 34/60, Reading: 31/60, Listening: 32/60; Vocabulary Grade A, Grammar Grade B).",
+        "Demonstrated intermediate Japanese proficiency in reading everyday articles, understanding vocabulary/kanji/grammar, and following natural-speed conversations."
+      ]
+    },
+    {
+      "id": "cert-2",
+      "period": "Feb 2026",
+      "title": "Certified Threat Intelligence & Governance Analyst (CTIGA)",
+      "issuer": "Red Team Leaders",
+      "location": "Credential ID: e1204a4ea9658d82 | Issued: 11/02/2026",
+      "url": "https://courses.redteamleaders.com/exam-completion/e1204a4ea9658d82",
+      "image": "/CTIGA.png",
+      "bullets": [
+        "Passed the Certified Threat Intelligence & Governance Analyst (CTIGA) exam, validating the ability to design, manage, and operationalize Threat Intelligence programs aligned with governance and risk management.",
+        "Demonstrated practical competence in contextualizing threat intelligence for organizational security strategy and decision-making."
+      ]
+    },
+    {
+      "id": "cert-5",
+      "period": "Feb 2026",
+      "title": "Gemini Certified Educator",
+      "issuer": "Google for Education",
+      "location": "Validity: 11/02/2026 - 11/02/2029",
+      "image": "/gemini-2.png",
+      "bullets": [
+        "Demonstrated the knowledge, practical skills, and core competencies needed to effectively utilize Google AI in education.",
+        "Certified by Google for Education on integrating Gemini and AI tools into instructional workflows and digital learning environments."
+      ]
+    },
+    {
+      "id": "cert-6",
+      "period": "Feb 2026",
+      "title": "Generative AI for Educators with Gemini Certificate",
+      "issuer": "Google & MIT RAISE Initiative",
+      "location": "Completion ID: 449820803 | Score: 100/100",
+      "image": "/gemini.png",
+      "bullets": [
+        "Completed the Generative AI for Educators with Gemini course developed by Google in collaboration with the MIT RAISE Initiative on February 11, 2026 with a perfect score of 100/100.",
+        "Mastered foundational GenAI concepts, responsible AI principles, effective prompting methodologies, and AI-assisted learning design."
+      ]
+    },
+    {
+      "id": "cert-7",
+      "period": "Jan 2026",
+      "title": "Japrise Japanese Conversation Test – CEFR A1 High",
+      "issuer": "Japrise",
+      "location": "CEFR Level: A1 High | Date: 13/01/2026",
+      "image": "/japrise.png",
+      "bullets": [
+        "Achieved CEFR A1 High overall proficiency (Range: A1, Accuracy: A1) on the Japrise Japanese Conversation Test.",
+        "Demonstrated practical spoken Japanese skills for everyday communication, familiar topics, and daily dialogues."
+      ]
+    }
+  ],
+  "education": [
+    {
+      "id": "edu-1",
+      "period": "2024 - Present",
+      "degree": "Currently studying Software Engineering",
+      "institution": "University of Science and Technology - The University of Danang (DUT)",
+      "location": "Da Nang, Vietnam",
+      "bullets": [
+        "Focused on Software Engineering, Data Structures & Algorithms, Distributed Systems, Object-Oriented Architecture, and Cloud Computing.",
+        "Japanese-oriented Information Technology program (24T_NHAT2), applying coursework through hands-on project-based learning (PBL) in full-stack systems and AI."
+      ]
+    }
+  ],
+  "events": [
+    {
+      "id": "ev-dev3pack-2026",
+      "period": "Nov 2026",
+      "title": "Dev3pack Global Hackathon",
+      "role": "#7/16 Vietnam Teams • Bandit-Beasts",
+      "location": "Global Online",
+      "image": "/dev3pack.png",
+      "description": "Built Bandit-Beasts for the Dev3pack Global Hackathon, placing #7 out of 16 competing teams from Vietnam."
+    },
+    {
+      "id": "ev-1",
+      "period": "Sep 2026",
+      "title": "Colosseum Crypto World's Fair 2026",
+      "role": "Hackathon Participant",
+      "location": "Online Colosseum",
+      "image": "/hackathon.png",
+      "description": "Participated in the global Solana Colosseum hackathon, prototyping on-chain Web3 mechanics and collaborating with builders across the Solana ecosystem."
+    },
+    {
+      "id": "ev-bk-smart-campus-2026",
+      "period": "Apr 2026",
+      "title": "BK Smart Campus – Digital Transformation & Smart Management",
+      "role": "Competition Participant",
+      "location": "DUT, Da Nang, Vietnam",
+      "image": "/BKCampus.jpg",
+      "description": "Awarded Certificate of Participation by the DUT Youth Union for actively contributing solutions to the Digital Transformation & Smart Management competition."
+    },
+    {
+      "id": "ev-bybit-web3-2025",
+      "period": "Oct 2025",
+      "title": "Ring the Web3 Bell – Bybit x Tether",
+      "role": "Contest Participant",
+      "location": "Da Nang, Vietnam",
+      "image": "/bybit.jpg",
+      "description": "Participated in the Ring the Web3 Bell blockchain contest co-organized by Bybit and Tether in Da Nang."
+    },
+    {
+      "id": "ev-2",
+      "period": "Oct 2025",
+      "title": "BK Fintech Hackday",
+      "role": "Participant",
+      "location": "Ha Noi, Vietnam",
+      "image": "/HackDay.jpg",
+      "description": "Joined the BK Fintech Hackday to brainstorm and build rapid fintech prototypes, exploring digital payment flows and modern financial software architectures."
+    },
+    {
+      "id": "ev-gg-io-2025",
+      "period": "2025",
+      "title": "Google I/O Extended MienTrung 2025",
+      "role": "Codelab Participant",
+      "location": "Da Nang, Vietnam",
+      "image": "/gg-io.jpg",
+      "description": "Completed the hands-on Codelab session at Google I/O Extended MienTrung 2025 hosted by GDG MienTrung."
+    },
+    {
+      "id": "ev-3",
+      "period": "June 2025",
+      "title": "Solana Summit 2025",
+      "role": "Participant",
+      "location": "Da Nang, Vietnam",
+      "image": "/solana submit.jpeg",
+      "description": "Attended Solana Summit APAC in Da Nang, joining technical sessions on high-throughput decentralized apps, smart contracts, and connecting with regional Web3 founders."
+    },
+    {
+      "id": "ev-jobfair-2025",
+      "period": "2025",
+      "title": "DUT IT Job Fair & Career Day",
+      "role": "Attendee",
+      "location": "Da Nang, Vietnam",
+      "image": "/JobFair.jpg",
+      "description": "Connected with software engineering teams and technology recruiters at the university career fair."
+    },
+    {
+      "id": "ev-4",
+      "period": "Oct 2023",
+      "title": "Startup Village Hanoi",
+      "role": "Participant",
+      "location": "Ha Noi, Vietnam",
+      "image": "/StartupVillages.jpg",
+      "description": "Engaged with startup founders, product engineers, and investors at Startup Village Hanoi to learn about early-stage product validation and scaling tech ventures."
+    }
+  ],
+  "outside": {
+    "title": "Outside the IDE",
+    "description": "Snapshots from trips, photo walks, cat cafes, and hobbies away from the keyboard.",
+    "badges": [
+      "Photography",
+      "Nikon D5300",
+      "Travel",
+      "Cats",
+      "Manga",
+      "City Pop & Lo-Fi",
+      "Gym"
+    ],
+    "photos": [
+      {
+        "id": "photo-1",
+        "category": "photography",
+        "title": "Nikon D5300",
+        "caption": "Quick mirror shot before a photo walk.",
+        "image": "/outside/camera-self.jpg"
+      },
+      {
+        "id": "photo-2",
+        "category": "travel",
+        "title": "Ban Co Peak, Da Nang",
+        "caption": "City view from Son Tra Peninsula.",
+        "image": "/outside/danang-peak.jpg"
+      },
+      {
+        "id": "photo-3",
+        "category": "photography",
+        "title": "Sunset Boat",
+        "caption": "72mm, f/1.7, 1/1200s, ISO 54.",
+        "image": "/outside/golden-boat.jpg"
+      },
+      {
+        "id": "photo-4",
+        "category": "coffee",
+        "title": "Cat Cafe",
+        "caption": "Nikon D5300 — 39mm, f/4, 1/40s, ISO 1600.",
+        "image": "/outside/cat-cafe.jpg"
+      },
+      {
+        "id": "photo-5",
+        "category": "coffee",
+        "title": "Odd-Eyed Cat",
+        "caption": "One amber eye, one blue eye.",
+        "image": "/outside/white-cat.webp"
+      },
+      {
+        "id": "photo-6",
+        "category": "travel",
+        "title": "Son Tra Radio Tower",
+        "caption": "Broadcast tower up on Son Tra Peninsula.",
+        "image": "/outside/sontra-tower.jpg"
+      },
+      {
+        "id": "photo-7",
+        "category": "travel",
+        "title": "Son Tra Peninsula",
+        "caption": "Wild macaque along the hillside road.",
+        "image": "/outside/sontra-monkey.jpg"
+      },
+      {
+        "id": "photo-8",
+        "category": "travel",
+        "title": "Hanoi Moi",
+        "caption": "Old yellow facade near Hoan Kiem Lake.",
+        "image": "/outside/hanoi-moi.webp"
+      },
+      {
+        "id": "photo-9",
+        "category": "travel",
+        "title": "Ba Dinh Square",
+        "caption": "Ho Chi Minh Mausoleum, Hanoi.",
+        "image": "/outside/ba-dinh.jpg"
+      },
+      {
+        "id": "photo-10",
+        "category": "travel",
+        "title": "One Pillar Pagoda",
+        "caption": "Stopped by during a Hanoi trip.",
+        "image": "/outside/one-pillar.jpg"
+      },
+      {
+        "id": "photo-11",
+        "category": "photography",
+        "title": "Water Lily",
+        "caption": "Close-up shot over a lotus pond.",
+        "image": "/outside/purple-lotus.jpg"
+      },
+      {
+        "id": "photo-12",
+        "category": "gaming",
+        "title": "Dinner with Friends",
+        "caption": "Hanging out after an event night.",
+        "image": "/outside/team-dinner.jpg"
+      },
+      {
+        "id": "photo-13",
+        "category": "gaming",
+        "title": "Manga Typesetting",
+        "caption": "Translating and typesetting chapters in Photoshop.",
+        "image": "/outside/manga-typeset.png"
+      },
+      {
+        "id": "photo-14",
+        "category": "photography",
+        "title": "Still Form",
+        "caption": "Warm tungsten light and quiet monochrome textures.",
+        "image": "/outside/warm-light.jpg"
+      },
+      {
+        "id": "photo-15",
+        "category": "photography",
+        "title": "Morning Backlight",
+        "caption": "Soft sunlight against a clear sky.",
+        "image": "/outside/sunlit-lamb.jpg"
+      }
+    ]
+  },
+  "github": {
+    "username": "thanhnhat23",
+    "profileUrl": "https://github.com/thanhnhat23",
+    "fallbackStats": {
+      "followers": 7,
+      "following": 1,
+      "publicRepos": 19,
+      "totalStars": 115,
+      "totalCommits": 482,
+      "accountCreated": "March 2023"
+    }
+  }
+}

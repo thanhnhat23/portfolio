@@ -1,69 +1,97 @@
-import Image from "next/image";
+import portfolioData from "@/data/portfolio.json"
+import { DynamicIslandNav } from "@/components/navbar/dynamic-island-nav"
+import { HeroSection } from "@/components/hero/hero-section"
+import { VinylMusicSection } from "@/components/music/vinyl-music-section"
+import { ProjectsSection } from "@/components/projects/projects-section"
+import { ExperienceSection } from "@/components/experience/experience-section"
+import { TechMarquee } from "@/components/technologies/tech-marquee"
+import { CertSection } from "@/components/certifications/cert-section"
+import { EduEventsSection } from "@/components/education-events/edu-events-section"
+import { OutsideSection } from "@/components/outside/outside-section"
+import { GitHubSection } from "@/components/github/github-section"
+import { Footer } from "@/components/footer/footer"
+import { LightRays } from "@/components/ui/light-rays"
+import { GsapCursorAura } from "@/components/ui/gsap-cursor-aura"
+import { BrandPreloader } from "@/components/ui/brand-preloader"
 
 export default function Home() {
+  const { 
+    personal, 
+    music,
+    experiences, 
+    projects, 
+    unpublishedProjects = [],
+    technologies, 
+    certifications, 
+    education, 
+    events, 
+    outside, 
+    github 
+  } = portfolioData
+
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
+    <div className="relative min-h-screen bg-background text-foreground overflow-x-hidden selection:bg-primary/20 selection:text-primary">
+      {/* Branded Initial Loading Curtain */}
+      <BrandPreloader
+        brandName={personal.name}
+        kanji="青日"
+        handle={personal.handle}
+      />
+
+      {/* Ambient GSAP Cursor Aura */}
+      <GsapCursorAura />
+
+      <div className="absolute top-0 left-0 right-0 h-[680px] sm:h-[820px] pointer-events-none overflow-hidden [mask-image:linear-gradient(to_bottom,black_65%,transparent_100%)]">
+        <LightRays
+          count={10}
+          speed={14}
+          blur={36}
+          length="800px"
+          intensity={1}
+          interactive={true}
         />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
+      </div>
+
+      {/* Navigation */}
+      <DynamicIslandNav />
+
+      {/* Main Landing Page Container with max-w-7xl */}
+      <main className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        {/* Hero Section */}
+        <HeroSection personal={personal} />
+
+        {/* Vinyl Turntable Music Section */}
+        <VinylMusicSection tracks={music} />
+
+        {/* Featured Projects Section */}
+        <ProjectsSection
+          projects={projects}
+          totalCount={projects.length + unpublishedProjects.length}
+        />
+
+        <ExperienceSection experiences={experiences} />
+
+        {/* Technologies Marquee Section (3-row marquee matching screenshot 2) */}
+        <TechMarquee technologies={technologies} />
+
+        {/* Certifications Section (Matching Experience layout) */}
+        <CertSection certifications={certifications} />
+
+        {/* Education & Events Section */}
+        <EduEventsSection education={education} events={events} />
+
+        {/* Outside The IDE Section */}
+        <OutsideSection outside={outside} />
+
+        {/* GitHub Activity Section (Live API for thanhnhat23) */}
+        <GitHubSection
+          username={github.username}
+          fallbackStats={github.fallbackStats}
+        />
+
+        {/* Footer */}
+        <Footer name={personal.name} socials={personal.socials} />
       </main>
     </div>
-  );
+  )
 }
