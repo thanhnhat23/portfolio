@@ -13,7 +13,6 @@ import {
 
 interface ProjectsArchiveProps {
   projects: ProjectItem[]
-  unpublishedProjects?: ProjectItem[]
 }
 
 type SortMode = "default" | "stars" | "featured"
@@ -36,10 +35,7 @@ function normalizeTag(tag: string) {
   return TAG_ALIASES[trimmed.toLowerCase()] ?? trimmed
 }
 
-export function ProjectsArchive({
-  projects,
-  unpublishedProjects = [],
-}: ProjectsArchiveProps) {
+export function ProjectsArchive({ projects }: ProjectsArchiveProps) {
   const liveStars = useLiveProjectStars()
   const [contributedOnly, setContributedOnly] = useState(false)
   const [query, setQuery] = useState("")
@@ -47,15 +43,10 @@ export function ProjectsArchive({
   const [sortBy, setSortBy] = useState<SortMode>("default")
   const [activeProject, setActiveProject] = useState<ProjectItem | null>(null)
 
-  const allProjects = useMemo(
-    () => [...projects, ...unpublishedProjects],
-    [projects, unpublishedProjects]
-  )
-
   // Derive top tech filter pills by frequency
   const filterTags = useMemo(() => {
     const counts = new Map<string, number>()
-    allProjects.forEach((p) => {
+    projects.forEach((p) => {
       const seen = new Set<string>()
       p.tags.forEach((t) => {
         const norm = normalizeTag(t)
@@ -72,16 +63,16 @@ export function ProjectsArchive({
       .map(([tag]) => tag)
 
     return ["All", ...sorted]
-  }, [allProjects])
+  }, [projects])
 
   const totalStars = useMemo(() => {
-    return allProjects.reduce((sum, p) => sum + getProjectStars(p, liveStars), 0)
-  }, [allProjects, liveStars])
+    return projects.reduce((sum, p) => sum + getProjectStars(p, liveStars), 0)
+  }, [projects, liveStars])
 
   const filteredProjects = useMemo(() => {
     const q = query.trim().toLowerCase()
 
-    const matches = allProjects.filter((p) => {
+    const matches = projects.filter((p) => {
       if (contributedOnly && !p.commits) return false
       const matchesTag =
         selectedTag === "All" ||
@@ -111,7 +102,7 @@ export function ProjectsArchive({
     }
 
     return matches
-  }, [allProjects, contributedOnly, query, selectedTag, sortBy, liveStars])
+  }, [projects, contributedOnly, query, selectedTag, sortBy, liveStars])
 
   const resetFilters = () => {
     setContributedOnly(false)
@@ -155,7 +146,7 @@ export function ProjectsArchive({
         <div className="flex items-center gap-3 self-start md:self-auto">
           <div className="px-3.5 py-2 rounded-xl bg-card border border-border/80 dark:border-white/[0.08] text-xs font-mono">
             <span className="text-muted-foreground">Projects </span>
-            <span className="font-semibold text-foreground tabular-nums">{allProjects.length}</span>
+            <span className="font-semibold text-foreground tabular-nums">{projects.length}</span>
           </div>
           <div className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-card border border-border/80 dark:border-white/[0.08] text-xs font-mono">
             <Star className="size-3.5 fill-amber-400 text-amber-400" aria-hidden="true" />
@@ -258,7 +249,7 @@ export function ProjectsArchive({
       <div className="flex items-center justify-between mb-5 text-xs font-mono text-muted-foreground">
         <span>
           Showing <span className="text-foreground font-medium tabular-nums">{filteredProjects.length}</span> of{" "}
-          <span className="tabular-nums">{allProjects.length}</span> projects
+          <span className="tabular-nums">{projects.length}</span> projects
         </span>
         {(contributedOnly || query || selectedTag !== "All" || sortBy !== "default") && (
           <button

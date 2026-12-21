@@ -20,7 +20,6 @@ export default function Home() {
     music,
     experiences, 
     projects, 
-    unpublishedProjects = [],
     technologies, 
     certifications, 
     education, 
@@ -64,10 +63,7 @@ export default function Home() {
         <VinylMusicSection tracks={music} />
 
         {/* Featured Projects Section */}
-        <ProjectsSection
-          projects={projects}
-          totalCount={projects.length + unpublishedProjects.length}
-        />
+        <ProjectsSection projects={projects} />
 
         <ExperienceSection experiences={experiences} />
 

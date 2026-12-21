@@ -13,7 +13,7 @@ export const metadata: Metadata = {
 }
 
 export default function ProjectsPage() {
-  const { personal, projects, unpublishedProjects = [] } = portfolioData
+  const { personal, projects } = portfolioData
 
   return (
     <div className="relative min-h-screen bg-background text-foreground overflow-x-hidden selection:bg-primary/20 selection:text-primary">
@@ -33,10 +33,7 @@ export default function ProjectsPage() {
       <DynamicIslandNav />
 
       <main className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <ProjectsArchive
-          projects={projects}
-          unpublishedProjects={unpublishedProjects}
-        />
+        <ProjectsArchive projects={projects} />
         <Footer name={personal.name} socials={personal.socials} />
       </main>
     </div>
