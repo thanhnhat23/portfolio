@@ -201,13 +201,14 @@
     {
       "id": "pbl3-cinema",
       "title": "Cinema Management System",
-      "subtitle": "Real-time seat reservations and payments",
-      "description": "A cinema booking platform that holds seats during checkout and tracks ticket sales across screenings.",
+      "subtitle": "Real-time booking and cinema operations",
+      "description": "A full-stack cinema management platform that connects movie discovery, real-time seat reservations, online payments, and theater operations, addressing the challenges of concurrent bookings and consistent reservation states.",
       "featured": true,
       "stars": 51,
       "tags": [
-        "TypeScript",
         "Next.js",
+        "React",
+        "TypeScript",
         "ASP.NET Core",
         "Redis",
         "SignalR",
@@ -219,9 +220,10 @@
       "liveUrl": "https://cinema-management-demo.vercel.app",
       "image": "/pbl3.png",
       "highlights": [
-        "Implemented five-minute seat holds with Redis and SignalR so customers see seat availability change in real time.",
-        "Kept reservations active during MoMo and VNPay redirects and released seats immediately when a payment failed.",
-        "Built a multilingual revenue dashboard with paginated data and a live console for monitoring backend synchronization."
+        "Developed a responsive, multilingual booking interface with interactive seat selection, five-minute Redis seat locks, and real-time SignalR synchronization to prevent conflicting reservations.",
+        "Maintained reservation states during MoMo and VNPay payment redirects and implemented cancellation and seat release handling for failed payments.",
+        "Built a multilingual revenue dashboard with paginated data and a live console for monitoring backend synchronization.",
+        "Integrated Gemini AI with a RAG pipeline that retrieves cinema schedules and pricing information to answer customer questions."
       ]
     },
     {
@@ -229,7 +231,7 @@
       "image": "/dsuc.png",
       "title": "DSUC",
       "subtitle": "DUT Superteam University Club",
-      "description": "A community website and learning portal for students in Da Nang who build projects on Solana.",
+      "description": "A community website and learning platform that helps students in Da Nang access educational resources, participate in community activities, and collaborate on Solana development.",
       "featured": true,
       "tags": [
         "Next.js",
@@ -240,9 +242,9 @@
       ],
       "liveUrl": "https://dsuc.website/",
       "highlights": [
-        "Deferred wallet sign-in code for visitors browsing the landing page and optimized featured images for AVIF and WebP delivery.",
-        "Improved keyboard navigation with a skip link, clearer focus indicators, and stronger contrast in lesson content.",
-        "Built weekly scheduling controls with room filters and sticky time labels, and added API contract tests for meeting rooms."
+        "Deferred wallet authentication code for landing page visitors and optimized featured images with AVIF and WebP delivery to reduce unnecessary resource loading.",
+        "Improved accessibility through keyboard navigation, skip links, visible focus indicators, and stronger contrast in educational content.",
+        "Developed weekly scheduling controls with room filters and sticky time labels, and added API contract tests to validate meeting room functionality."
       ]
     },
     {
@@ -250,8 +252,8 @@
       "image": "/bandit-beasts-cover.webp",
       "widescreen": true,
       "title": "Bandit Beasts",
-      "subtitle": "Contributor · duin333",
-      "description": "A 3D browser game where teams compete to bring treasure back to their vault in 4v4 matches or four teams of two.",
+      "subtitle": "Contributor · 3D multiplayer browser game",
+      "description": "A browser-based 3D multiplayer game where players cooperate and compete to capture treasure in 4v4 or four-team matches, with shareable rooms, bot-assisted practice, and interactive arenas.",
       "featured": true,
       "stars": 1,
       "tags": [
@@ -266,16 +268,16 @@
       "commits": 29,
       "liveUrl": "https://bandit-beasts.vercel.app/",
       "highlights": [
-        "Refined touch controls and aligned dives and directional abilities with the direction each character faces.",
-        "Built Vietnam-inspired arenas with Blender landmarks, animated pedestrians, and moving traffic.",
-        "Wrote GLSL shaders for ocean waves, rain ripples, and clouds, and adjusted how exploding chests and enemy mimics behave."
+        "Refined mobile touch controls and aligned dives and directional abilities with character orientation to improve movement and combat consistency.",
+        "Built Vietnam-inspired 3D arenas using Blender, incorporating recognizable landmarks, animated pedestrians, and moving traffic.",
+        "Developed GLSL shaders for ocean waves, rain ripples, and clouds, and refined interactive gameplay mechanics involving exploding chests and enemy mimics."
       ]
     },
     {
       "id": "trashnet-ai",
       "title": "TrashNet Smart Waste Sorter",
       "subtitle": "Computer vision and embedded automation",
-      "description": "A camera-guided waste sorter that identifies objects and directs a motorized tray to the appropriate bin.",
+      "description": "An AI-powered waste sorting system that addresses recognition challenges under low-resolution camera conditions and automatically directs detected waste into physical bins using embedded hardware.",
       "featured": true,
       "stars": 19,
       "tags": [
@@ -284,24 +286,25 @@
         "ESP32-CAM",
         "FastAPI",
         "PyTorch",
-        "C++"
+        "C++",
+        "ESP-IDF"
       ],
       "githubUrl": "https://github.com/thanhnhat23/trashnet",
       "liveUrl": "#",
       "image": "/trashnet-studio.png",
       "fork": true,
       "highlights": [
-        "Fine-tuned a YOLO detector in two stages for ESP32-CAM images. The seven-class model achieved 95.2% mAP@50 on 1,204 mixed validation images.",
-        "Connected the camera and actuator through a FastAPI service that sends sorting instructions and streams device updates to the dashboard.",
-        "Integrated a load cell, ultrasonic sensors, and an LCD to display weight and monitor the sorting cycle."
+        "Investigated domain shift caused by low-resolution ESP32-CAM images and environmental differences, and applied two-stage YOLO fine-tuning to adapt the detector to real-world camera conditions.",
+        "Connected the camera, detection service, and motorized sorting mechanism through FastAPI, enabling automated sorting instructions and real-time device updates.",
+        "Integrated a load cell, ultrasonic sensors, and an LCD to measure waste weight, monitor device status, and coordinate the physical sorting cycle."
       ]
     },
     {
       "id": "Wagwanwam/Lokap",
       "image": "/lokap.png",
       "title": "Lokap",
-      "subtitle": "Contributor · Wagwanwam",
-      "description": "An Android photo-sharing app where friends exchange snapshots and explore public photos on a map of Vietnam.",
+      "subtitle": "Contributor · Location-based Android social app",
+      "description": "An Android social photo-sharing application that helps friends exchange everyday moments, discover public photos on a map of Vietnam, and interact through messaging and personalized profiles.",
       "featured": true,
       "stars": 0,
       "tags": [
@@ -315,16 +318,16 @@
       "githubUrl": "https://github.com/Wagwanwam/Lokap",
       "commits": 9,
       "highlights": [
-        "Built 24-hour profile notes with music playback from the inbox and added profile cover and avatar editing.",
-        "Redesigned authentication, settings, and chat themes with higher contrast and 48 dp touch targets.",
-        "Automated APK builds and releases with GitHub Actions and added an in-app update flow."
+        "Developed 24-hour profile notes with music playback directly from the inbox, along with profile cover and avatar customization.",
+        "Redesigned authentication, settings, and chat interfaces with stronger visual contrast and 48 dp touch targets to improve mobile usability.",
+        "Automated APK builds and release workflows using GitHub Actions and added an in-app update mechanism to simplify application distribution."
       ]
     },
     {
       "id": "vora-ai",
       "title": "VORA AI Voice Assistant",
-      "subtitle": "Voice-controlled desktop assistant",
-      "description": "A desktop assistant that turns spoken requests into actions such as opening apps, navigating the web, and summarizing selected text.",
+      "subtitle": "Voice-first desktop AI agent",
+      "description": "A voice-first desktop AI assistant designed to make computer automation accessible to non-technical users through natural language commands, targeting everyday tasks such as opening applications, navigating the web, and summarizing selected text.",
       "featured": true,
       "stars": 1,
       "tags": [
@@ -338,22 +341,23 @@
       "image": "/vora.png",
       "fork": true,
       "highlights": [
-        "Built onboarding screens and a voice interface that shows each stage of a request, from listening to execution.",
-        "Added automatic gateway connection and updated chat sessions to keep voice interactions connected to the conversation.",
-        "Moved blocking work out of the voice interaction flow and revised how the desktop bridge starts and manages processes."
+        "Developed guided onboarding and a voice interaction interface that communicates listening, processing, execution, and error states.",
+        "Implemented automatic gateway connectivity and updated conversation session management to maintain context across voice interactions.",
+        "Moved blocking operations out of the voice interaction flow and refined desktop bridge process lifecycle management to improve interface responsiveness."
       ]
     },
     {
       "id": "thanhnhat23/SponsorMe",
       "image": "/sponsorme.png",
       "title": "SponsorMe",
-      "subtitle": "Owner · Solana sponsorship marketplace",
-      "description": "A marketplace prototype where creators sell ad space on everyday items and brands bid for specific placements.",
+      "subtitle": "Owner · Solana micro-sponsorship marketplace",
+      "description": "A marketplace prototype that connects creators and advertisers by turning everyday items and digital assets into customizable advertising spaces that can be listed, purchased, or auctioned.",
       "featured": false,
       "stars": 0,
       "tags": [
-        "TypeScript",
         "Next.js",
+        "React",
+        "TypeScript",
         "Solana",
         "Supabase",
         "PostgreSQL",
@@ -362,21 +366,22 @@
       ],
       "githubUrl": "https://github.com/thanhnhat23/SponsorMe",
       "highlights": [
-        "Built the Next.js frontend for listing ad placements, including a tool for marking available space directly on a photo.",
-        "Built interfaces for browsing listings, bidding in auctions, and managing sponsorship campaigns.",
-        "Integrated Solana wallet connectivity for Devnet testing and used Supabase to manage marketplace data."
+        "Developed an interactive Next.js listing interface that allows creators to define advertising regions directly on uploaded photos, making available placements easier to visualize.",
+        "Built marketplace interfaces for browsing listings, participating in auctions, and managing sponsorship campaigns.",
+        "Integrated Solana wallet connectivity for Devnet testing and Supabase for managing marketplace listings and campaign data."
       ]
     },
     {
       "id": "ligh-novel-ver-1",
-      "title": "Neko Nora Light Novel",
-      "subtitle": "Publishing tools for novel translators",
-      "description": "A publishing platform where translators import Word manuscripts, publish chapters, and chat with readers.",
+      "title": "Neko Nora",
+      "subtitle": "Web Novel publishing platform",
+      "description": "A web development learning project focused on simplifying digital publishing workflows, allowing users to import Word manuscripts, manage and publish chapters, and interact with readers in real time.",
       "featured": false,
       "stars": 0,
       "tags": [
-        "JavaScript",
         "React",
+        "JavaScript",
+        "Vite",
         "Node.js",
         "Express",
         "MongoDB",
@@ -389,22 +394,24 @@
       "liveUrl": "https://nekonora.onrender.com/",
       "image": "/ln-v1.png",
       "highlights": [
-        "Integrated Mammoth to convert DOCX manuscripts into HTML, allowing translators to publish chapters without manually recreating the formatting.",
-        "Built real-time messaging and online presence with Socket.IO and managed client state with Zustand.",
-        "Implemented JWT authentication, stored application data in MongoDB, and connected Cloudinary for image uploads."
+        "Integrated Mammoth to convert DOCX manuscripts into HTML, allowing users to publish chapters without manually recreating document formatting.",
+        "Developed React interfaces with Zustand-based global state management and Socket.IO-powered real-time messaging and online presence.",
+        "Implemented JWT-based authentication and authorization, MongoDB data persistence, and Cloudinary image uploads to support user and content management."
       ]
     },
     {
       "id": "dashboard-mcp",
-      "title": "Dashboard For Minecraft",
-      "subtitle": "Minecraft server monitoring and administration",
-      "description": "A browser dashboard for monitoring a Minecraft server, investigating lag, and running commands without switching to a terminal.",
+      "title": "Minecraft Server Dashboard",
+      "subtitle": "Real-time server monitoring and administration",
+      "description": "A browser-based administration dashboard that centralizes Minecraft server monitoring, lag investigation, command execution, and player management without requiring direct terminal access.",
       "featured": false,
       "stars": 0,
       "tags": [
         "Python",
         "Flask",
         "Socket.IO",
+        "JavaScript",
+        "Tailwind CSS",
         "Chart.js",
         "Spark",
         "Minecraft"
@@ -413,16 +420,16 @@
       "liveUrl": "#",
       "image": "/dashboard-mc.png",
       "highlights": [
-        "Collected tick rate, CPU load, and memory usage from Spark and plotted CPU and memory history at one-second intervals with Chart.js.",
-        "Streamed server output and errors through Flask-SocketIO and added a browser console for sending commands.",
-        "Added TCP latency checks, uptime and disk usage indicators, and player administration controls."
+        "Integrated Spark profiler telemetry to collect server tick rates, CPU load, and memory usage, displaying historical metrics through Chart.js at one-second intervals.",
+        "Developed an interactive browser console using Flask-SocketIO to stream server stdout and stderr logs and execute administrative commands in real time.",
+        "Implemented server lifecycle controls, TCP latency checks, uptime and disk usage monitoring, and player administration within a unified interface."
       ]
     },
     {
       "id": "chaos-dotfun",
       "title": "Chaos Dotfun",
-      "subtitle": "Multiplayer browser RPG for livestreams",
-      "description": "A multiplayer RPG where viewers can trigger events during a livestream, from spawning enemies to dropping rare loot.",
+      "subtitle": "Interactive multiplayer RPG for livestream audiences",
+      "description": "A multiplayer browser RPG that turns livestream viewers into active participants by allowing wallet-based donations to trigger dynamic in-game events, such as spawning enemies, dropping rare loot, and supporting streamers.",
       "featured": false,
       "stars": 0,
       "tags": [
@@ -440,68 +447,10 @@
       "image": "/chaos-dotfun-gameplay.webp",
       "fork": true,
       "highlights": [
-        "Updated the React interface and fixed player controls in the Phaser game client.",
-        "Worked on player behavior and backend fixes in a multiplayer stack built with Node.js, Reldens, and Colyseus.",
-        "Documented how wallet donations from viewers translate into events inside a live game session."
+        "Contributed to React interface development and fixed player control behavior within the Phaser game client.",
+        "Worked on player interactions and backend fixes in a real-time multiplayer architecture built with Node.js, Reldens, and Colyseus.",
+        "Documented the interaction flow connecting viewer wallet donations with dynamic events inside active game sessions."
       ]
-    }
-  ],
-  "unpublishedProjects": [
-    {
-      "id": "thanhnhat23/VietTravel-Share",
-      "image": "/viettravel-share.webp",
-      "title": "VietTravel Share",
-      "subtitle": "Owner · thanhnhat23",
-      "description": "A Java web project for sharing travel experiences in Vietnam.",
-      "featured": false,
-      "stars": 0,
-      "tags": [
-        "Java",
-        "SQL"
-      ],
-      "githubUrl": "https://github.com/thanhnhat23/VietTravel-Share"
-    },
-    {
-      "id": "thanhnhat23/portfolio",
-      "image": "/portfolio.png",
-      "title": "Portfolio",
-      "subtitle": "Owner · thanhnhat23",
-      "description": "Source repository for my personal portfolio.",
-      "featured": false,
-      "stars": 0,
-      "tags": [
-        "Next.js",
-        "TypeScript"
-      ],
-      "githubUrl": "https://github.com/thanhnhat23/portfolio"
-    },
-    {
-      "id": "thanhnhat23/Solana_TimeLocked_Wallet",
-      "image": "/solana-time-locked-wallet.webp",
-      "title": "Solana Time-Locked Wallet",
-      "subtitle": "Owner · thanhnhat23",
-      "description": "Lock SOL or USDC until a chosen date and manage active deposits.",
-      "featured": false,
-      "stars": 0,
-      "tags": [
-        "TypeScript",
-        "Solana"
-      ],
-      "githubUrl": "https://github.com/thanhnhat23/Solana_TimeLocked_Wallet",
-      "liveUrl": "https://solana-time-locked-wallet.vercel.app"
-    },
-    {
-      "id": "thanhnhat23/Support_vector_machine",
-      "image": "/support-vector-machine.webp",
-      "title": "Support Vector Machine",
-      "subtitle": "Owner · thanhnhat23",
-      "description": "A C++ implementation of a support vector machine for my first project-based learning course.",
-      "featured": false,
-      "stars": 0,
-      "tags": [
-        "C++"
-      ],
-      "githubUrl": "https://github.com/thanhnhat23/Support_vector_machine"
     }
   ],
   "technologies": {
