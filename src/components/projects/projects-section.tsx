@@ -31,7 +31,7 @@ export function ProjectsSection({ projects, totalCount }: ProjectsSectionProps) 
         <div>
           <h2 className="flex items-center gap-3 text-2xl sm:text-3xl font-bold tracking-tight text-foreground">
             <FolderGit2 className="size-7 text-foreground/90" aria-hidden="true" />
-            <span>Selected Projects</span>
+            <span>Projects</span>
           </h2>
         </div>
 

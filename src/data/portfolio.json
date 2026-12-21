@@ -437,7 +437,7 @@
       ],
       "githubUrl": "https://github.com/thanhnhat23/chaos-dotfun",
       "liveUrl": "#",
-      "image": "/chaos-dotfun-ui.png",
+      "image": "/chaos-dotfun-gameplay.webp",
       "fork": true,
       "highlights": [
         "Updated the React interface and fixed player controls in the Phaser game client.",
@@ -449,6 +449,7 @@
   "unpublishedProjects": [
     {
       "id": "thanhnhat23/VietTravel-Share",
+      "image": "/viettravel-share.webp",
       "title": "VietTravel Share",
       "subtitle": "Owner · thanhnhat23",
       "description": "A Java web project for sharing travel experiences in Vietnam.",
@@ -461,19 +462,8 @@
       "githubUrl": "https://github.com/thanhnhat23/VietTravel-Share"
     },
     {
-      "id": "thanhnhat23/Haruko-LN",
-      "title": "Haruko LN",
-      "subtitle": "Owner · thanhnhat23",
-      "description": "A platform for discovering, reading, and managing light novels.",
-      "featured": false,
-      "stars": 0,
-      "tags": [
-        "Go"
-      ],
-      "githubUrl": "https://github.com/thanhnhat23/Haruko-LN"
-    },
-    {
       "id": "thanhnhat23/portfolio",
+      "image": "/portfolio.png",
       "title": "Portfolio",
       "subtitle": "Owner · thanhnhat23",
       "description": "Source repository for my personal portfolio.",
@@ -486,19 +476,8 @@
       "githubUrl": "https://github.com/thanhnhat23/portfolio"
     },
     {
-      "id": "thanhnhat23/PBL2_Garage-Management",
-      "title": "Garage Management",
-      "subtitle": "Owner · thanhnhat23",
-      "description": "A C++ application for managing a bus fleet.",
-      "featured": false,
-      "stars": 1,
-      "tags": [
-        "C++"
-      ],
-      "githubUrl": "https://github.com/thanhnhat23/PBL2_Garage-Management"
-    },
-    {
       "id": "thanhnhat23/Solana_TimeLocked_Wallet",
+      "image": "/solana-time-locked-wallet.webp",
       "title": "Solana Time-Locked Wallet",
       "subtitle": "Owner · thanhnhat23",
       "description": "Lock SOL or USDC until a chosen date and manage active deposits.",
@@ -513,6 +492,7 @@
     },
     {
       "id": "thanhnhat23/Support_vector_machine",
+      "image": "/support-vector-machine.webp",
       "title": "Support Vector Machine",
       "subtitle": "Owner · thanhnhat23",
       "description": "A C++ implementation of a support vector machine for my first project-based learning course.",
@@ -522,67 +502,6 @@
         "C++"
       ],
       "githubUrl": "https://github.com/thanhnhat23/Support_vector_machine"
-    },
-    {
-      "id": "thanhnhat23/libraryGames",
-      "title": "Game Library",
-      "subtitle": "Owner · thanhnhat23",
-      "description": "A personal collection of games I have played and shared.",
-      "featured": false,
-      "stars": 0,
-      "tags": [
-        "HTML"
-      ],
-      "githubUrl": "https://github.com/thanhnhat23/libraryGames",
-      "liveUrl": "https://nekonora.vercel.app/"
-    },
-    {
-      "id": "thanhnhat23/sortFolder",
-      "title": "Sort Folder",
-      "subtitle": "Owner · thanhnhat23",
-      "description": "A Windows utility for organizing files into folders.",
-      "featured": false,
-      "stars": 0,
-      "tags": [
-        "Windows"
-      ],
-      "githubUrl": "https://github.com/thanhnhat23/sortFolder"
-    },
-    {
-      "id": "thanhnhat23/createQRcode",
-      "title": "QR Code Generator",
-      "subtitle": "Owner · thanhnhat23",
-      "description": "Turn a link into a QR code.",
-      "featured": false,
-      "stars": 0,
-      "tags": [
-        "HTML"
-      ],
-      "githubUrl": "https://github.com/thanhnhat23/createQRcode"
-    },
-    {
-      "id": "thanhnhat23/convertPDFtoDocx",
-      "title": "PDF to DOCX",
-      "subtitle": "Owner · thanhnhat23",
-      "description": "Convert PDF documents into editable Word files.",
-      "featured": false,
-      "stars": 0,
-      "tags": [
-        "HTML"
-      ],
-      "githubUrl": "https://github.com/thanhnhat23/convertPDFtoDocx"
-    },
-    {
-      "id": "thanhnhat23/resizeImage",
-      "title": "Resize Image",
-      "subtitle": "Owner · thanhnhat23",
-      "description": "A Windows utility for resizing photos for Instagram.",
-      "featured": false,
-      "stars": 0,
-      "tags": [
-        "Windows"
-      ],
-      "githubUrl": "https://github.com/thanhnhat23/resizeImage"
     }
   ],
   "technologies": {
@@ -642,20 +561,8 @@
         "icon": "nodejs"
       },
       {
-        "name": "NestJS",
-        "icon": "nestjs"
-      },
-      {
-        "name": "Go",
-        "icon": "go"
-      },
-      {
         "name": ".NET",
         "icon": "dotnet"
-      },
-      {
-        "name": "PostgreSQL",
-        "icon": "postgresql"
       },
       {
         "name": "MongoDB",
@@ -784,30 +691,6 @@
       ]
     },
     {
-      "id": "cert-5",
-      "period": "Feb 2026",
-      "title": "Gemini Certified Educator",
-      "issuer": "Google for Education",
-      "location": "Validity: 11/02/2026 - 11/02/2029",
-      "image": "/gemini-2.png",
-      "bullets": [
-        "Demonstrated the knowledge, practical skills, and core competencies needed to effectively utilize Google AI in education.",
-        "Certified by Google for Education on integrating Gemini and AI tools into instructional workflows and digital learning environments."
-      ]
-    },
-    {
-      "id": "cert-6",
-      "period": "Feb 2026",
-      "title": "Generative AI for Educators with Gemini Certificate",
-      "issuer": "Google & MIT RAISE Initiative",
-      "location": "Completion ID: 449820803 | Score: 100/100",
-      "image": "/gemini.png",
-      "bullets": [
-        "Completed the Generative AI for Educators with Gemini course developed by Google in collaboration with the MIT RAISE Initiative on February 11, 2026 with a perfect score of 100/100.",
-        "Mastered foundational GenAI concepts, responsible AI principles, effective prompting methodologies, and AI-assisted learning design."
-      ]
-    },
-    {
       "id": "cert-7",
       "period": "Jan 2026",
       "title": "Japrise Japanese Conversation Test – CEFR A1 High",
@@ -829,7 +712,7 @@
       "location": "Da Nang, Vietnam",
       "bullets": [
         "Focused on Software Engineering, Data Structures & Algorithms, Distributed Systems, Object-Oriented Architecture, and Cloud Computing.",
-        "Japanese-oriented Information Technology program (24T_NHAT2), applying coursework through hands-on project-based learning (PBL) in full-stack systems and AI."
+        "Japanese-oriented Information Technology program, applying coursework through hands-on project-based learning in full-stack systems and AI."
       ]
     }
   ],
@@ -899,7 +782,7 @@
     },
     {
       "id": "ev-jobfair-2025",
-      "period": "2025",
+      "period": "2026",
       "title": "DUT IT Job Fair & Career Day",
       "role": "Attendee",
       "location": "Da Nang, Vietnam",
@@ -908,7 +791,7 @@
     },
     {
       "id": "ev-4",
-      "period": "Oct 2023",
+      "period": "Oct 2025",
       "title": "Startup Village Hanoi",
       "role": "Participant",
       "location": "Ha Noi, Vietnam",
