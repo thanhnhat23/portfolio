@@ -3,7 +3,6 @@ import portfolio from "@/data/portfolio.json"
 type Entry = { name: string; text: string; percent: number }
 type Language = Entry & { total_seconds: number }
 
-// Keep the portfolio focused on development work. Preserve all other time in one row.
 const featuredLanguages = new Set([
   "TypeScript", "JavaScript", "HTML", "CSS", "SCSS", "Vue", "Svelte",
   "C", "C++", "C#", "Java", "Kotlin", "Python", "Rust", "Go", "PHP", "SQL",
@@ -12,26 +11,28 @@ const featuredLanguages = new Set([
 ])
 
 function summarizeLanguages(items: Language[]) {
-  const visible: Language[] = []
+  const languages: Language[] = []
+  const other: Entry[] = []
   let seconds = 0
   let percent = 0
   for (const item of items) {
-    if (item.total_seconds < 10 * 60 || !featuredLanguages.has(item.name)) {
+    if (item.total_seconds < 10 * 60) {
       seconds += item.total_seconds
       percent += item.percent
+    } else if (featuredLanguages.has(item.name)) {
+      languages.push(item)
     } else {
-      visible.push(item)
+      other.push(item.name === "Other" ? { ...item, name: "Unclassified" } : item)
     }
   }
 
-  const result = entries(visible)
   if (seconds > 0) {
     const hours = Math.floor(seconds / 3600)
     const minutes = Math.floor(seconds / 60) % 60
     const text = hours ? `${hours} hrs ${minutes} mins` : `${minutes} mins`
-    result.push({ name: "Other", text, percent: Number(percent.toFixed(2)) })
+    other.push({ name: "Under 10 min each", text, percent: Number(percent.toFixed(2)) })
   }
-  return result
+  return { languages: entries(languages), other: entries(other) }
 }
 
 function entries(items: Entry[] | null) {
@@ -52,7 +53,7 @@ export async function GET() {
   return Response.json({
     total: data.human_readable_total_including_other_language ?? data.human_readable_total,
     range: data.range.replaceAll("_", " "),
-    languages: summarizeLanguages(data.languages),
+    ...summarizeLanguages(data.languages),
     editors: entries(data.editors),
     activities: entries(data.categories),
   })
