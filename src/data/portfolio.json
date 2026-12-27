@@ -199,6 +199,21 @@
   ],
   "projects": [
     {
+      "id": "lumen",
+      "title": "Lumen",
+      "subtitle": "Minecraft Java Edition launcher",
+      "status": "In development",
+      "description": "A Windows launcher that keeps Minecraft worlds, mods, and settings separate for each profile. Players can switch between modded and vanilla setups without moving files.",
+      "featured": true,
+      "tags": ["Rust", "Tauri", "React", "TypeScript", "Tailwind CSS"],
+      "githubUrl": "https://github.com/thanhnhat23/LumenLauncher",
+      "image": "/lumen.png",
+      "highlights": [
+        "Built the desktop interface with React and Tauri, with a Rust backend that manages game launches.",
+        "Added support for English, Vietnamese, Japanese, and Korean."
+      ]
+    },
+    {
       "id": "pbl3-cinema",
       "title": "Cinema Management System",
       "subtitle": "Real-time booking and cinema operations",

@@ -14,6 +14,7 @@ export interface ProjectItem {
   id: string
   title: string
   subtitle: string
+  status?: string
   description: string
   highlights?: string[]
   featured: boolean
@@ -81,6 +82,12 @@ function ProjectCover({ project }: { project: ProjectItem }) {
             <div className="text-sm font-semibold">{repo}</div>
           </div>
         </div>
+      )}
+      {project.status && (
+        <span className="absolute bottom-2 left-2 inline-flex items-center gap-1.5 rounded-md bg-black/85 px-2 py-1 text-xs font-medium text-white">
+          <span className="size-1.5 rounded-full bg-amber-400" />
+          {project.status}
+        </span>
       )}
       {(project.fork || project.commits) && (
         <span className="absolute top-2 left-2 rounded-md bg-black/80 px-2 py-1 text-xs text-white">
