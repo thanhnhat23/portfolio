@@ -75,8 +75,11 @@ export function WakaTimeCard() {
             <span key={name} className={colors[i % colors.length]} style={{ width: percent + "%" }} />
           ))}
         </motion.div>
-        <ul id="wakatime-list" aria-label={view}
-          className={`grid gap-x-8 gap-y-3 md:grid-cols-2 xl:grid-cols-3 ${expanded ? "max-h-96 overflow-y-auto pr-3" : ""}`}>
+        <ul
+          id="wakatime-list"
+          aria-label={view}
+          className="grid gap-x-8 gap-y-3 md:grid-cols-2 xl:grid-cols-3"
+        >
           {visible.map(({ name, text, percent }, i) => (
             <li key={name} className="flex items-center gap-2 text-xs">
               <span className={`size-2 shrink-0 rounded-full ${colors[i % colors.length]}`} />
