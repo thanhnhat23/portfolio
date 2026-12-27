@@ -1,7 +1,6 @@
 "use client"
 
 import { useEffect, useState } from "react"
-import { WakaTimeCard } from "./wakatime-card"
 import Link from "next/link"
 import { GlyphMatrix } from "@/components/ui/glyph-matrix"
 import { GithubIcon } from "@/components/ui/social-icons"
@@ -286,8 +285,6 @@ export function GitHubSection({
               <span>More</span>
             </div>
           </SpotlightCard>
-
-          <WakaTimeCard />
 
           {/* Recent Live Repositories Stream */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">

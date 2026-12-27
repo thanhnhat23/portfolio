@@ -212,9 +212,15 @@
       "tags": ["Rust", "Tauri", "React", "TypeScript", "Tailwind CSS"],
       "githubUrl": "https://github.com/thanhnhat23/LumenLauncher",
       "image": "/lumen.png",
-      "highlights": [
-        "Built the desktop interface with React and Tauri, with a Rust backend that manages game launches.",
-        "Added support for English, Vietnamese, Japanese, and Korean."
+      "challenges": [
+        {
+          "problem": "Trying a mod pack without risking a saved world",
+          "solution": "I let players copy mods and settings into a separate instance while leaving their saves in the original folder."
+        },
+        {
+          "problem": "Memory estimates from an unrelated session",
+          "solution": "I filtered launch history by Minecraft version, Java version, and profile. A Java 21 launch now ignores measurements from a Java 25 session."
+        }
       ]
     },
     {
@@ -237,11 +243,15 @@
       "githubUrl": "https://github.com/thanhnhat23/PBL3_Cinema-Management",
       "liveUrl": "https://cinema-management-demo.vercel.app",
       "image": "/pbl3.png",
-      "highlights": [
-        "Developed a responsive, multilingual booking interface with interactive seat selection, five-minute Redis seat locks, and real-time SignalR synchronization to prevent conflicting reservations.",
-        "Maintained reservation states during MoMo and VNPay payment redirects and implemented cancellation and seat release handling for failed payments.",
-        "Built a multilingual revenue dashboard with paginated data and a live console for monitoring backend synchronization.",
-        "Integrated Gemini AI with a RAG pipeline that retrieves cinema schedules and pricing information to answer customer questions."
+      "challenges": [
+        {
+          "problem": "Two customers choosing the same seat",
+          "solution": "I held the seat in Redis for five minutes and broadcast the change through SignalR so other customers could see it was taken."
+        },
+        {
+          "problem": "Leaving the booking page to pay",
+          "solution": "I kept the hold active during MoMo and VNPay redirects. A confirmed payment failure releases the seat immediately, so the next customer can book it without waiting for the timer."
+        }
       ]
     },
     {
@@ -259,10 +269,15 @@
         "Solana"
       ],
       "liveUrl": "https://dsuc.website/",
-      "highlights": [
-        "Deferred wallet authentication code for landing page visitors and optimized featured images with AVIF and WebP delivery to reduce unnecessary resource loading.",
-        "Improved accessibility through keyboard navigation, skip links, visible focus indicators, and stronger contrast in educational content.",
-        "Developed weekly scheduling controls with room filters and sticky time labels, and added API contract tests to validate meeting room functionality."
+      "challenges": [
+        {
+          "problem": "Visitors loading wallet code just to read a page",
+          "solution": "I deferred authentication for guests. Across 49 mobile pages, median blocking time fell from 551 to 424 ms. The homepage still regressed from 3.06 to 3.17 seconds."
+        },
+        {
+          "problem": "Losing track of keyboard focus",
+          "solution": "I added a skip link and made focus indicators easier to see so readers can jump to the lesson and follow their position as they tab through it."
+        }
       ]
     },
     {
@@ -284,10 +299,19 @@
       "githubUrl": "https://github.com/duin333/bandit-beasts",
       "commits": 29,
       "liveUrl": "https://bandit-beasts.vercel.app/",
-      "highlights": [
-        "Refined mobile touch controls and aligned dives and directional abilities with character orientation to improve movement and combat consistency.",
-        "Built Vietnam-inspired 3D arenas using Blender, incorporating recognizable landmarks, animated pedestrians, and moving traffic.",
-        "Developed GLSL shaders for ocean waves, rain ripples, and clouds, and refined interactive gameplay mechanics involving exploding chests and enemy mimics."
+      "challenges": [
+        {
+          "problem": "Two withdrawals against one balance",
+          "solution": "I tested two simultaneous withdrawals of 0.01 SOL against a balance of 0.015 SOL. The server submitted only one transfer."
+        },
+        {
+          "problem": "A timeout after sending funds",
+          "solution": "I kept unconfirmed transfers pending to prevent a second payout. If the request failed before sending, I restored the balance immediately."
+        },
+        {
+          "problem": "Diving in an unexpected direction",
+          "solution": "I aligned dives and directional skills with the way the character faces so players can aim by turning before they attack."
+        }
       ]
     },
     {
@@ -309,11 +333,19 @@
       "liveUrl": "#",
       "image": "/trashnet-studio.png",
       "fork": true,
-      "highlights": [
-        "Fine-tuned YOLO in two stages and measured 95.55% mAP50 on 98 ESP32-CAM validation images.",
-        "Combined votes across five frames and added a final check for movement or missing items before dispatching a sort job.",
-        "Paused automatic sorting when the tray drifted or the actuator restarted to prevent routing items from an unknown position.",
-        "Built English and Vietnamese views in TrashNet Studio for live sensor readings, bin value, sorting history, and device controls."
+      "challenges": [
+        {
+          "problem": "Missed items on low-resolution camera images",
+          "solution": "I fine-tuned YOLO in two stages and tested it on 98 ESP32-CAM images. The detector reached 95.55% mAP50 and 87.26% recall."
+        },
+        {
+          "problem": "An item moves after the camera identifies it",
+          "solution": "I combined predictions across five frames, then checked the tray again before sending a motor command. If the item moves or disappears, the sorter holds off."
+        },
+        {
+          "problem": "A restart leaves the tray position unknown",
+          "solution": "I paused automatic sorting after a controller restart and blocked new jobs until the tray position was confirmed."
+        }
       ]
     },
     {
@@ -333,10 +365,15 @@
       ],
       "githubUrl": "https://github.com/Wagwanwam/Lokap",
       "commits": 9,
-      "highlights": [
-        "Developed 24-hour profile notes with music playback directly from the inbox, along with profile cover and avatar customization.",
-        "Redesigned authentication, settings, and chat interfaces with stronger visual contrast and 48 dp touch targets to improve mobile usability.",
-        "Automated APK builds and release workflows using GitHub Actions and added an in-app update mechanism to simplify application distribution."
+      "challenges": [
+        {
+          "problem": "Deleted messages surviving in quotes",
+          "solution": "I removed the user’s messages before clearing quotes in the remaining replies. That order avoids conflicting edits when someone replies to their own message."
+        },
+        {
+          "problem": "Account deletion across hundreds of chats",
+          "solution": "I processed up to eight conversations at a time to limit database load while preserving the order of operations inside each chat. All 32 account deletion test cases passed."
+        }
       ]
     },
     {
@@ -355,10 +392,15 @@
       "liveUrl": "https://heyvora.fun",
       "image": "/vora.png",
       "fork": true,
-      "highlights": [
-        "Developed guided onboarding and a voice interaction interface that communicates listening, processing, execution, and error states.",
-        "Implemented automatic gateway connectivity and updated conversation session management to maintain context across voice interactions.",
-        "Moved blocking operations out of the voice interaction flow and refined desktop bridge process lifecycle management to improve interface responsiveness."
+      "challenges": [
+        {
+          "problem": "The app appeared frozen after a voice command",
+          "solution": "I moved the wait for the voice engine and its output handling to background threads. The interface stays responsive and shows whether it’s listening, transcribing, or running a command."
+        },
+        {
+          "problem": "Follow-up commands losing context",
+          "solution": "I reused the conversation session across voice requests so the assistant can refer back to the previous exchange."
+        }
       ]
     },
     {
@@ -379,10 +421,15 @@
         "shadcn/ui"
       ],
       "githubUrl": "https://github.com/thanhnhat23/SponsorMe",
-      "highlights": [
-        "Developed an interactive Next.js listing interface that allows creators to define advertising regions directly on uploaded photos, making available placements easier to visualize.",
-        "Built marketplace interfaces for browsing listings, participating in auctions, and managing sponsorship campaigns.",
-        "Integrated Solana wallet connectivity for Devnet testing and Supabase for managing marketplace listings and campaign data."
+      "challenges": [
+        {
+          "problem": "Where exactly will the ad appear?",
+          "solution": "I let creators draw the available space directly on an uploaded photo. Buyers can see the placement before they bid."
+        },
+        {
+          "problem": "Testing a purchase without spending real funds",
+          "solution": "I connected the prototype to Solana Devnet so testers could try the wallet flow with test tokens."
+        }
       ]
     },
     {
@@ -406,10 +453,15 @@
       "githubUrl": "https://github.com/thanhnhat23/LightNovelTrans",
       "liveUrl": "https://nekonora.onrender.com/",
       "image": "/ln-v1.png",
-      "highlights": [
-        "Integrated Mammoth to convert DOCX manuscripts into HTML, allowing users to publish chapters without manually recreating document formatting.",
-        "Developed React interfaces with Zustand-based global state management and Socket.IO-powered real-time messaging and online presence.",
-        "Implemented JWT-based authentication and authorization, MongoDB data persistence, and Cloudinary image uploads to support user and content management."
+      "challenges": [
+        {
+          "problem": "Reformatting every chapter by hand",
+          "solution": "I used Mammoth to turn Word manuscripts into HTML so authors could import formatted chapters directly into the publishing workflow."
+        },
+        {
+          "problem": "Readers waiting for a reply",
+          "solution": "I used Socket.IO to show who was online and deliver new messages without a page refresh."
+        }
       ]
     },
     {
@@ -431,10 +483,15 @@
       "githubUrl": "https://github.com/thanhnhat23/DashboardServer_Minecraft",
       "liveUrl": "#",
       "image": "/dashboard-mc.png",
-      "highlights": [
-        "Integrated Spark profiler telemetry to collect server tick rates, CPU load, and memory usage, displaying historical metrics through Chart.js at one-second intervals.",
-        "Developed an interactive browser console using Flask-SocketIO to stream server stdout and stderr logs and execute administrative commands in real time.",
-        "Implemented server lifecycle controls, TCP latency checks, uptime and disk usage monitoring, and player administration within a unified interface."
+      "challenges": [
+        {
+          "problem": "Is the server slow or is it the connection?",
+          "solution": "I plotted server tick rate alongside CPU and memory usage every second and added a network latency check. Admins can compare the signals when players report lag."
+        },
+        {
+          "problem": "Checking whether a command worked",
+          "solution": "I streamed server output and errors into the browser console so admins can run a command and see the response without opening a separate terminal."
+        }
       ]
     },
     {
@@ -457,10 +514,11 @@
       "liveUrl": "#",
       "image": "/chaos-dotfun-gameplay.webp",
       "fork": true,
-      "highlights": [
-        "Contributed to React interface development and fixed player control behavior within the Phaser game client.",
-        "Worked on player interactions and backend fixes in a real-time multiplayer architecture built with Node.js, Reldens, and Colyseus.",
-        "Documented the interaction flow connecting viewer wallet donations with dynamic events inside active game sessions."
+      "challenges": [
+        {
+          "problem": "Tracing a donation into a live match",
+          "solution": "I documented how a viewer’s wallet donation triggers an event in the running game, including enemy spawns and loot drops. Developers can follow the sequence from payment to the effect players see."
+        }
       ]
     }
   ],

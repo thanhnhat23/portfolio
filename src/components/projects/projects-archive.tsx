@@ -93,7 +93,9 @@ export function ProjectsArchive({ projects }: ProjectsArchiveProps) {
         p.title.toLowerCase().includes(q) ||
         p.subtitle.toLowerCase().includes(q) ||
         p.description.toLowerCase().includes(q) ||
-        Boolean(p.highlights?.some((highlight) => highlight.toLowerCase().includes(q))) ||
+        p.challenges.some(({ problem, solution }) =>
+          problem.toLowerCase().includes(q) || solution.toLowerCase().includes(q)
+        ) ||
         p.tags.some((t) => t.toLowerCase().includes(q))
       )
     })

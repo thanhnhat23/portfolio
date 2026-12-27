@@ -16,7 +16,7 @@ export interface ProjectItem {
   subtitle: string
   status?: string
   description: string
-  highlights?: string[]
+  challenges: { problem: string; solution: string }[]
   featured: boolean
   tags: string[]
   githubUrl?: string
@@ -343,16 +343,19 @@ export function ProjectDetailModal({
                 </div>
               </div>
 
-              {project.highlights && project.highlights.length > 0 && (
+              {project.challenges.length > 0 && (
                 <div>
                   <h4 className="text-xs font-semibold uppercase tracking-wider text-muted-foreground mb-2">
-                    My contributions
+                    Problems I tackled
                   </h4>
-                  <ul className="list-disc space-y-2 pl-5 text-sm leading-relaxed text-foreground/90 marker:text-sky-500">
-                    {project.highlights.map((highlight) => (
-                      <li key={highlight}>{highlight}</li>
+                  <dl className="space-y-4 text-sm leading-relaxed">
+                    {project.challenges.map(({ problem, solution }) => (
+                      <div key={problem} className="border-l-2 border-sky-500/40 pl-3">
+                        <dt className="font-semibold text-foreground">{problem}</dt>
+                        <dd className="mt-1 text-foreground/85">{solution}</dd>
+                      </div>
                     ))}
-                  </ul>
+                  </dl>
                 </div>
               )}
 

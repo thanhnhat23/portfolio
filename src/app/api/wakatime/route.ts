@@ -1,6 +1,10 @@
 import portfolio from "@/data/portfolio.json"
 
-type Language = { name: string; text: string; percent: number }
+type Entry = { name: string; text: string; percent: number }
+
+function entries(items: Entry[] | null) {
+  return Array.isArray(items) ? items.map(({ name, text, percent }) => ({ name, text, percent })) : []
+}
 
 export async function GET() {
   const response = await fetch(
@@ -14,10 +18,10 @@ export async function GET() {
   }
 
   return Response.json({
-    total: data.human_readable_total,
+    total: data.human_readable_total_including_other_language ?? data.human_readable_total,
     range: data.range.replaceAll("_", " "),
-    languages: data.languages.slice(0, 6).map(({ name, text, percent }: Language) => ({
-      name, text, percent,
-    })),
+    languages: entries(data.languages),
+    editors: entries(data.editors),
+    activities: entries(data.categories),
   })
 }

@@ -9,6 +9,7 @@ import { CertSection } from "@/components/certifications/cert-section"
 import { EduEventsSection } from "@/components/education-events/edu-events-section"
 import { OutsideSection } from "@/components/outside/outside-section"
 import { GitHubSection } from "@/components/github/github-section"
+import { WakaTimeCard } from "@/components/github/wakatime-card"
 import { Footer } from "@/components/footer/footer"
 import { LightRays } from "@/components/ui/light-rays"
 import { GsapCursorAura } from "@/components/ui/gsap-cursor-aura"
@@ -84,6 +85,8 @@ export default function Home() {
           username={github.username}
           fallbackStats={github.fallbackStats}
         />
+
+        <WakaTimeCard />
 
         {/* Footer */}
         <Footer name={personal.name} socials={personal.socials} />
