@@ -1,8 +1,6 @@
 import { NextResponse } from "next/server"
 import portfolioData from "@/data/portfolio.json"
 
-export const revalidate = 3600
-
 interface GitHubRepoSummary {
   id: number
   name: string
@@ -32,7 +30,8 @@ export async function GET() {
     }).catch(() => null),
     fetch(`https://api.github.com/users/${username}/repos?per_page=100&sort=updated`, {
       headers,
-      next: { revalidate: 3600 },
+      cache: "no-store",
+      signal: AbortSignal.timeout(6000),
     }).catch(() => null),
     fetch(`https://github-contributions-api.jogruber.de/v4/${username}?y=last`, {
       next: { revalidate: 3600 },
@@ -54,18 +53,41 @@ export async function GET() {
       }))
     : []
 
+  const projectStars: Record<string, number> = {}
+  const urls = portfolioData.projects.flatMap(p => p.githubUrl ? [p.githubUrl.toLowerCase()] : [])
+  await Promise.all(urls.map(async url => {
+    const owned = repos.find(repo => repo.html_url.toLowerCase() === url)
+    if (owned) {
+      projectStars[url] = owned.stargazers_count
+      return
+    }
+
+    // Include contributions without adding other owners' stars to the profile total.
+    const response = await fetch(`https://api.github.com/repos${new URL(url).pathname}`, {
+      headers,
+      cache: "no-store",
+      signal: AbortSignal.timeout(5000),
+    }).catch(() => null)
+    const repo = response?.ok ? await response.json().catch(() => null) : null
+    if (repo?.private === false && Number.isInteger(repo.stargazers_count)) {
+      projectStars[url] = repo.stargazers_count
+    }
+  }))
   const contributions = resContrib?.ok ? await resContrib.json().catch(() => null) : null
 
   return NextResponse.json(
     {
       profile,
       repos,
+      projectStars,
       contributions,
       cachedAt: new Date().toISOString(),
     },
     {
       headers: {
-        "Cache-Control": "public, s-maxage=3600, stale-while-revalidate=86400",
+        "Cache-Control": Object.keys(projectStars).length === urls.length
+          ? "public, s-maxage=300, stale-while-revalidate=60"
+          : "public, s-maxage=60",
       },
     }
   )

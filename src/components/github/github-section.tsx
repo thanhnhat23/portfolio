@@ -1,6 +1,7 @@
 "use client"
 
 import { useEffect, useState } from "react"
+import { WakaTimeCard } from "./wakatime-card"
 import Link from "next/link"
 import { GlyphMatrix } from "@/components/ui/glyph-matrix"
 import { GithubIcon } from "@/components/ui/social-icons"
@@ -27,50 +28,10 @@ interface GitHubSectionProps {
     followers: number
     following: number
     publicRepos: number
-    totalStars: number
     totalCommits: number
     accountCreated: string
   }
 }
-
-const FALLBACK_REPOS = [
-  {
-    id: 1,
-    name: "PBL3_Cinema-Management",
-    description: "A cinema management system with real-time booking and online payment integration",
-    language: "TypeScript",
-    stargazers_count: 52,
-    forks_count: 8,
-    html_url: "https://github.com/thanhnhat23/PBL3_Cinema-Management",
-  },
-  {
-    id: 2,
-    name: "Haruko-LN",
-    description: "A modern platform for reading, discovering, and managing Light Novels.",
-    language: "Go",
-    stargazers_count: 19,
-    forks_count: 2,
-    html_url: "https://github.com/thanhnhat23/Haruko-LN",
-  },
-  {
-    id: 3,
-    name: "vora-ai",
-    description: "Next-gen TypeScript autonomous AI agent workspace",
-    language: "TypeScript",
-    stargazers_count: 14,
-    forks_count: 1,
-    html_url: "https://github.com/thanhnhat23/vora-ai",
-  },
-  {
-    id: 4,
-    name: "trashnet",
-    description: "Torch-based CNN for garbage image classification and environmental robotics",
-    language: "Python",
-    stargazers_count: 28,
-    forks_count: 6,
-    html_url: "https://github.com/thanhnhat23/trashnet",
-  },
-]
 
 export function GitHubSection({
   username = "thanhnhat23",
@@ -78,7 +39,7 @@ export function GitHubSection({
 }: GitHubSectionProps) {
   const [profile, setProfile] = useState<GitHubUserProfile | null>(null)
   const [repos, setRepos] = useState<GitHubRepoSummary[]>([])
-  const [totalStars, setTotalStars] = useState<number>(fallbackStats?.totalStars ?? 60)
+  const [totalStars, setTotalStars] = useState<number | null>(null)
   const [totalContributions, setTotalContributions] = useState<number>(
     fallbackStats?.totalCommits ?? 279
   )
@@ -134,7 +95,7 @@ export function GitHubSection({
     }
   }, [username])
 
-  const displayedRepos = repos.length > 0 ? repos.slice(0, 4) : FALLBACK_REPOS
+  const displayedRepos = repos.slice(0, 4)
 
   return (
     <section id="github" className="relative py-12 sm:py-14 border-t border-border/60">
@@ -214,7 +175,7 @@ export function GitHubSection({
                   <span>Total Stars</span>
                 </div>
                 <div className="text-xl font-bold font-mono tabular-nums text-foreground mt-1.5">
-                  {totalStars}
+                  {totalStars ?? "—"}
                 </div>
               </div>
 
@@ -325,6 +286,8 @@ export function GitHubSection({
               <span>More</span>
             </div>
           </SpotlightCard>
+
+          <WakaTimeCard />
 
           {/* Recent Live Repositories Stream */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">

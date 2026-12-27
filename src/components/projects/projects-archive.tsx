@@ -66,7 +66,14 @@ export function ProjectsArchive({ projects }: ProjectsArchiveProps) {
   }, [projects])
 
   const totalStars = useMemo(() => {
-    return projects.reduce((sum, p) => sum + getProjectStars(p, liveStars), 0)
+    let total = 0
+    for (const project of projects) {
+      if (!project.githubUrl) continue
+      const count = getProjectStars(project, liveStars)
+      if (count === undefined) return "—"
+      total += count
+    }
+    return total
   }, [projects, liveStars])
 
   const filteredProjects = useMemo(() => {
@@ -93,7 +100,7 @@ export function ProjectsArchive({ projects }: ProjectsArchiveProps) {
 
     if (sortBy === "stars") {
       return [...matches].sort(
-        (a, b) => getProjectStars(b, liveStars) - getProjectStars(a, liveStars)
+        (a, b) => (getProjectStars(b, liveStars) ?? -1) - (getProjectStars(a, liveStars) ?? -1)
       )
     }
 

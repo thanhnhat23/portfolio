@@ -96,13 +96,17 @@
           "project": "TrashNet",
           "context": "A camera and motorized tray that sort waste into four bins",
           "problem": "The camera identifies an item before the tray moves it. One bin also has a scale. If the server simply reads the latest weight, it can attach the previous item’s weight to the new item and calculate the wrong price.",
-          "decision": "I gave each sorting operation a tracking ID. The server waits for the tray to finish and only records a weight when the scale reports the same ID. If the readings don’t match, it leaves the weight and price blank."
+          "decision": "I matched scale readings to completed sort jobs by ID. If the actuator restarts mid-sort, the server stops waiting and pauses automatic sorting. The controller blocks new jobs until the tray position is known."
         }
       ],
       "sources": [
         {
           "label": "Lokap cleanup",
           "url": "https://github.com/Wagwanwam/Lokap/commit/9f04d9ecbd746759514c8029aedf6ab4423b210a"
+        },
+        {
+          "label": "TrashNet reset handling",
+          "url": "https://github.com/thanhnhat23/trashnet/commit/613100275a4e251f0d16bee55676633ea836a726"
         },
         {
           "label": "TrashNet weighing logic",
@@ -181,8 +185,8 @@
         {
           "project": "TrashNet",
           "context": "A waste sorter that uses a camera to choose a bin",
-          "problem": "The machine has to move real objects. A confident but wrong prediction can put a battery in the wrong bin. I wanted to know how many items the machine could sort while meeting a target of 95% correct bin choices.",
-          "decision": "I evaluated 77 camera images. The detector located 75 of the 77 labeled items. At the chosen confidence threshold, the model was confident enough to choose a bin for 50 of those 75 items. It chose correctly for 48. That’s 96% accuracy for the accepted items, with 25 lower-confidence detections assigned to the general waste bin."
+          "problem": "A model can score well on training-like images and still miss items on the actual tray. I needed to measure how well it worked with the low-resolution camera.",
+          "decision": "I checked for duplicate images across training and validation, then evaluated the detector separately on 98 camera images and a mixed set of 998 images. It reached 95.55% mAP50 on the camera set and 96.54% on the mixed set. Camera recall was 87.26%, so the detector still missed some items. Successful drops need a separate hardware test."
         }
       ],
       "sources": [
@@ -191,8 +195,8 @@
           "url": "https://github.com/thanhnhat23/DashboardServer_Minecraft"
         },
         {
-          "label": "TrashNet detector",
-          "url": "https://github.com/thanhnhat23/trashnet/commit/0fd5ce56b657837691ef0ba5ac55bed4c517f4b0"
+          "label": "TrashNet validation report",
+          "url": "https://github.com/thanhnhat23/trashnet/blob/61ddd94eefa3d2a81795a6ad79e2660702598b53/docs/split-evaluation.json"
         }
       ]
     }
@@ -219,7 +223,6 @@
       "subtitle": "Real-time booking and cinema operations",
       "description": "A full-stack cinema management platform that connects movie discovery, real-time seat reservations, online payments, and theater operations, addressing the challenges of concurrent bookings and consistent reservation states.",
       "featured": true,
-      "stars": 51,
       "tags": [
         "Next.js",
         "React",
@@ -270,7 +273,6 @@
       "subtitle": "Contributor · 3D multiplayer browser game",
       "description": "A browser-based 3D multiplayer game where players cooperate and compete to capture treasure in 4v4 or four-team matches, with shareable rooms, bot-assisted practice, and interactive arenas.",
       "featured": true,
-      "stars": 1,
       "tags": [
         "TypeScript",
         "Three.js",
@@ -292,9 +294,8 @@
       "id": "trashnet-ai",
       "title": "TrashNet Smart Waste Sorter",
       "subtitle": "Computer vision and embedded automation",
-      "description": "An AI-powered waste sorting system that addresses recognition challenges under low-resolution camera conditions and automatically directs detected waste into physical bins using embedded hardware.",
+      "description": "An ESP32-CAM and a YOLO detector identify six types of waste. A FastAPI service checks that the item is still on the tray before a second ESP32 moves it to one of four bins.",
       "featured": true,
-      "stars": 19,
       "tags": [
         "Python",
         "YOLO",
@@ -309,9 +310,10 @@
       "image": "/trashnet-studio.png",
       "fork": true,
       "highlights": [
-        "Investigated domain shift caused by low-resolution ESP32-CAM images and environmental differences, and applied two-stage YOLO fine-tuning to adapt the detector to real-world camera conditions.",
-        "Connected the camera, detection service, and motorized sorting mechanism through FastAPI, enabling automated sorting instructions and real-time device updates.",
-        "Integrated a load cell, ultrasonic sensors, and an LCD to measure waste weight, monitor device status, and coordinate the physical sorting cycle."
+        "Fine-tuned YOLO in two stages and measured 95.55% mAP50 on 98 ESP32-CAM validation images.",
+        "Combined votes across five frames and added a final check for movement or missing items before dispatching a sort job.",
+        "Paused automatic sorting when the tray drifted or the actuator restarted to prevent routing items from an unknown position.",
+        "Built English and Vietnamese views in TrashNet Studio for live sensor readings, bin value, sorting history, and device controls."
       ]
     },
     {
@@ -321,7 +323,6 @@
       "subtitle": "Contributor · Location-based Android social app",
       "description": "An Android social photo-sharing application that helps friends exchange everyday moments, discover public photos on a map of Vietnam, and interact through messaging and personalized profiles.",
       "featured": true,
-      "stars": 0,
       "tags": [
         "Kotlin",
         "Jetpack Compose",
@@ -344,7 +345,6 @@
       "subtitle": "Voice-first desktop AI agent",
       "description": "A voice-first desktop AI assistant designed to make computer automation accessible to non-technical users through natural language commands, targeting everyday tasks such as opening applications, navigating the web, and summarizing selected text.",
       "featured": true,
-      "stars": 1,
       "tags": [
         "TypeScript",
         "Tauri",
@@ -368,7 +368,6 @@
       "subtitle": "Owner · Solana micro-sponsorship marketplace",
       "description": "A marketplace prototype that connects creators and advertisers by turning everyday items and digital assets into customizable advertising spaces that can be listed, purchased, or auctioned.",
       "featured": false,
-      "stars": 0,
       "tags": [
         "Next.js",
         "React",
@@ -392,7 +391,6 @@
       "subtitle": "Web Novel publishing platform",
       "description": "A web development learning project focused on simplifying digital publishing workflows, allowing users to import Word manuscripts, manage and publish chapters, and interact with readers in real time.",
       "featured": false,
-      "stars": 0,
       "tags": [
         "React",
         "JavaScript",
@@ -420,7 +418,6 @@
       "subtitle": "Real-time server monitoring and administration",
       "description": "A browser-based administration dashboard that centralizes Minecraft server monitoring, lag investigation, command execution, and player management without requiring direct terminal access.",
       "featured": false,
-      "stars": 0,
       "tags": [
         "Python",
         "Flask",
@@ -446,7 +443,6 @@
       "subtitle": "Interactive multiplayer RPG for livestream audiences",
       "description": "A multiplayer browser RPG that turns livestream viewers into active participants by allowing wallet-based donations to trigger dynamic in-game events, such as spawning enemies, dropping rare loot, and supporting streamers.",
       "featured": false,
-      "stars": 0,
       "tags": [
         "JavaScript",
         "React",
@@ -890,7 +886,6 @@
       "followers": 7,
       "following": 1,
       "publicRepos": 19,
-      "totalStars": 115,
       "totalCommits": 482,
       "accountCreated": "March 2023"
     }

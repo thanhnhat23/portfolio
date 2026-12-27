@@ -18,7 +18,6 @@ export interface ProjectItem {
   description: string
   highlights?: string[]
   featured: boolean
-  stars?: number
   tags: string[]
   githubUrl?: string
   liveUrl?: string
@@ -33,9 +32,9 @@ const MAX_VISIBLE_TAGS = 3
 export function getProjectStars(
   project: ProjectItem,
   liveStars: Record<string, number>
-): number {
-  if (!project.githubUrl) return 0
-  return liveStars[project.githubUrl.toLowerCase()] ?? project.stars ?? 0
+): number | undefined {
+  if (!project.githubUrl) return undefined
+  return liveStars[project.githubUrl.toLowerCase()]
 }
 
 export function useLiveProjectStars() {
@@ -43,18 +42,15 @@ export function useLiveProjectStars() {
 
   useEffect(() => {
     let isMounted = true
-    fetchGitHubSummary().then((data) => {
-      if (!isMounted || !data?.repos) return
-      const map: Record<string, number> = {}
-      data.repos.forEach((r) => {
-        if (r.html_url) {
-          map[r.html_url.toLowerCase()] = r.stargazers_count
-        }
-      })
-      setLiveStars(map)
-    })
+    async function refresh() {
+      const data = await fetchGitHubSummary()
+      if (isMounted && data?.projectStars) setLiveStars(data.projectStars)
+    }
 
+    void refresh()
+    const timer = window.setInterval(refresh, 300_000)
     return () => {
+      window.clearInterval(timer)
       isMounted = false
     }
   }, [])
@@ -100,7 +96,7 @@ function ProjectCover({ project }: { project: ProjectItem }) {
 
 interface ProjectCardProps {
   project: ProjectItem
-  starsCount: number
+  starsCount: number | undefined
   index?: number
   onInspect: (project: ProjectItem) => void
 }
@@ -153,7 +149,7 @@ export function ProjectCard({
               {project.githubUrl ? (
                 <span className="shrink-0 inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-muted/70 dark:bg-white/[0.05] border border-border/60 dark:border-white/[0.07] text-[11px] font-mono text-muted-foreground tabular-nums">
                   <Star className="size-3 fill-amber-400 text-amber-400" aria-hidden="true" />
-                  <span>{starsCount}</span>
+                  <span>{starsCount ?? "—"}</span>
                 </span>
               ) : null}
             </div>
@@ -242,7 +238,7 @@ export function ProjectCard({
 
 interface ProjectDetailModalProps {
   project: ProjectItem | null
-  starsCount: number
+  starsCount: number | undefined
   onClose: () => void
 }
 
@@ -325,7 +321,7 @@ export function ProjectDetailModal({
                   {project.githubUrl ? (
                     <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-muted/70 dark:bg-white/[0.06] border border-border/70 text-xs font-mono text-foreground tabular-nums">
                       <Star className="size-3.5 fill-amber-400 text-amber-400" aria-hidden="true" />
-                      <span>{starsCount} stars</span>
+                      <span>{starsCount ?? "—"} {starsCount === 1 ? "star" : "stars"}</span>
                     </div>
                   ) : null}
                 </div>
